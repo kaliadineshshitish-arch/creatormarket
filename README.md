@@ -1,5 +1,7 @@
 # CreatorMarket
 
+**Live: <https://creatormarket-nu.vercel.app>**
+
 One place for creators: **buy ready-made digital products with instant download**, or **make your own with free AI tools**.
 
 **Live site:** https://creatormarket-nu.vercel.app
