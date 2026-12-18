@@ -1635,6 +1635,10 @@ function toggleFollow(name) {
   notifications = notifications.slice(0, 20);
   localStorage.setItem('cmNotifications', JSON.stringify(notifications));
   updateCounters(); renderProducts();
+  const on = followedCreators.has(name);
+  toast(on ? `Following ${name}` : `Unfollowed ${name}`);
+  const modal = document.getElementById('productModal');
+  if (modal && modal.classList.contains('active') && currentProductId) openProductModal(currentProductId);
 }
 function setReviewRating(n) {
   reviewRating = n;
@@ -1688,9 +1692,11 @@ function applyCoupon() {
   else out.textContent = 'Enter a coupon code.';
 }
 
+let currentProductId = null;
 function openProductModal(productId) {
   const p = products.find(x => String(x.id) === String(productId));
   if (!p) return;
+  currentProductId = productId;
   const isCreatorProduct = !!p.creator || !!p.creator_id;
   const avg = averageRating(p);
   const wished = wishlist.includes(String(p.id));
