@@ -218,14 +218,14 @@ input.field:focus,textarea.field:focus,select.field:focus{border-color:var(--bra
 /* ---------- Modals ---------- */
 .modal-overlay{
   position:fixed;inset:0;background:rgba(4,5,10,.82);backdrop-filter:blur(6px);z-index:1000;display:flex;
-  justify-content:center;align-items:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .2s ease;
+  justify-content:center;align-items:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .2s ease;overflow-y:auto;overscroll-behavior:contain;
 }
 .modal-overlay.active{opacity:1;pointer-events:auto}
 #authModal{z-index:1200}
 #payModal{z-index:1200}
 .modal{
   background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);width:100%;max-width:540px;
-  max-height:90vh;overflow-y:auto;padding:1.6rem;position:relative;transform:scale(.96);transition:transform .2s ease;
+  max-height:90vh;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:1.6rem;position:relative;transform:scale(.96);transition:transform .2s ease;
 }
 .modal-overlay.active .modal{transform:scale(1)}
 .modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--muted);font-size:1.35rem;cursor:pointer;line-height:1}
