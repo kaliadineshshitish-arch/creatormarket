@@ -5,32 +5,32 @@
 ## Key pages
 
 ### Store
-- [Home / Store](https://creatormarket-nu.vercel.app/): Browse and buy digital products; open the free AI tools.
-- [Pricing](https://creatormarket-nu.vercel.app/pricing): Free for creators, no commission. Optional creator-tool passes from free to ₹599 / 30 days.
-- [Why CreatorMarket](https://creatormarket-nu.vercel.app/why-creator-market): What makes it different for creators.
-- [Sell Digital Products & Templates](https://creatormarket-nu.vercel.app/sell-digital-products): How to sell digital products online in India.
-- [Sell eBooks Online](https://creatormarket-nu.vercel.app/sell-ebooks-online): Selling eBooks without a company or GST.
-- [Sell Notion Templates](https://creatormarket-nu.vercel.app/sell-notion-templates): Selling Notion templates in India.
-- [Digital Templates for Creators](https://creatormarket-nu.vercel.app/digital-templates-for-creators): Buy ready-made templates or sell your own.
-- [Digital Product Ideas](https://creatormarket-nu.vercel.app/digital-product-ideas): 40+ digital product ideas that sell.
+- [Home / Store](https://creatormarket.co.in/): Browse and buy digital products; open the free AI tools.
+- [Pricing](https://creatormarket.co.in/pricing): Free for creators, no commission. Optional creator-tool passes from free to ₹599 / 30 days.
+- [Why CreatorMarket](https://creatormarket.co.in/why-creator-market): What makes it different for creators.
+- [Sell Digital Products & Templates](https://creatormarket.co.in/sell-digital-products): How to sell digital products online in India.
+- [Sell eBooks Online](https://creatormarket.co.in/sell-ebooks-online): Selling eBooks without a company or GST.
+- [Sell Notion Templates](https://creatormarket.co.in/sell-notion-templates): Selling Notion templates in India.
+- [Digital Templates for Creators](https://creatormarket.co.in/digital-templates-for-creators): Buy ready-made templates or sell your own.
+- [Digital Product Ideas](https://creatormarket.co.in/digital-product-ideas): 40+ digital product ideas that sell.
 
 ### Free AI tools (no signup)
-- [AI Resume Builder](https://creatormarket-nu.vercel.app/resume-builder): Fill one form and get a one-page resume written for the job you are applying to, plus an honest ATS score, matched and missing keywords, and the top three fixes. Works in English, Hinglish and Hindi. Free, no signup, PDF download.
-- [AI Prompt Generator](https://creatormarket-nu.vercel.app/ai-prompt-generator): Turn one line into a reusable AI prompt, with a target-model picker (ChatGPT, Claude, Gemini, Midjourney, DALL·E, Sora/Veo) and a length picker.
-- [AI Image Prompt Generator](https://creatormarket-nu.vercel.app/ai-image-prompt-generator): Image prompts for Midjourney, DALL·E and Stable Diffusion.
-- [AI Prompts for YouTube](https://creatormarket-nu.vercel.app/ai-prompts-for-youtube): Scripts, hooks, titles, descriptions and Shorts ideas.
-- [AI Prompts for Instagram](https://creatormarket-nu.vercel.app/ai-prompts-for-instagram): Captions, hooks and Reels prompts.
-- [Hashtag Generator](https://creatormarket-nu.vercel.app/hashtag-generator): A mixed hashtag set (big, medium, small) that does not bury a small account.
-- [AI Caption Generator](https://creatormarket-nu.vercel.app/ai-caption-generator): Instagram captions in English or Hinglish.
-- [YouTube Shorts Ideas](https://creatormarket-nu.vercel.app/youtube-shorts-ideas): Shorts ideas and hooks.
-- [Midjourney Prompt Generator](https://creatormarket-nu.vercel.app/midjourney-prompt-generator): Prompts shaped for Midjourney specifically.
+- [AI Resume Builder](https://creatormarket.co.in/resume-builder): Fill one form and get a one-page resume written for the job you are applying to, plus an honest ATS score, matched and missing keywords, and the top three fixes. Works in English, Hinglish and Hindi. Free, no signup, PDF download.
+- [AI Prompt Generator](https://creatormarket.co.in/ai-prompt-generator): Turn one line into a reusable AI prompt, with a target-model picker (ChatGPT, Claude, Gemini, Midjourney, DALL·E, Sora/Veo) and a length picker.
+- [AI Image Prompt Generator](https://creatormarket.co.in/ai-image-prompt-generator): Image prompts for Midjourney, DALL·E and Stable Diffusion.
+- [AI Prompts for YouTube](https://creatormarket.co.in/ai-prompts-for-youtube): Scripts, hooks, titles, descriptions and Shorts ideas.
+- [AI Prompts for Instagram](https://creatormarket.co.in/ai-prompts-for-instagram): Captions, hooks and Reels prompts.
+- [Hashtag Generator](https://creatormarket.co.in/hashtag-generator): A mixed hashtag set (big, medium, small) that does not bury a small account.
+- [AI Caption Generator](https://creatormarket.co.in/ai-caption-generator): Instagram captions in English or Hinglish.
+- [YouTube Shorts Ideas](https://creatormarket.co.in/youtube-shorts-ideas): Shorts ideas and hooks.
+- [Midjourney Prompt Generator](https://creatormarket.co.in/midjourney-prompt-generator): Prompts shaped for Midjourney specifically.
 - On the home page under Free Tools: brand-deal rate calculator (₹), invoice generator, video script checker, hashtag finder and caption generator.
 
 ### Guides
-- [Creator Guides (blog)](https://creatormarket-nu.vercel.app/blog): Practical writing on selling digital products, getting found, and making content without burning out.
-- [How to Sell Digital Products in India](https://creatormarket-nu.vercel.app/blog/how-to-sell-digital-products-in-india): Without a company or GST — what to make, how to take UPI and PayPal, how to deliver files safely.
-- [Instagram Hashtags That Actually Work](https://creatormarket-nu.vercel.app/blog/instagram-hashtags-that-actually-work): Why 30 mega-tags bury a small account, and the mixed-size set that works.
-- [Faceless Reels: 30-Day Plan](https://creatormarket-nu.vercel.app/blog/faceless-reels-30-day-plan): The five-step loop and a realistic month of posting.
+- [Creator Guides (blog)](https://creatormarket.co.in/blog): Practical writing on selling digital products, getting found, and making content without burning out.
+- [How to Sell Digital Products in India](https://creatormarket.co.in/blog/how-to-sell-digital-products-in-india): Without a company or GST — what to make, how to take UPI and PayPal, how to deliver files safely.
+- [Instagram Hashtags That Actually Work](https://creatormarket.co.in/blog/instagram-hashtags-that-actually-work): Why 30 mega-tags bury a small account, and the mixed-size set that works.
+- [Faceless Reels: 30-Day Plan](https://creatormarket.co.in/blog/faceless-reels-30-day-plan): The five-step loop and a realistic month of posting.
 
 ## Key facts
 - Selling: free. CreatorMarket takes no commission — creators keep 100% of their sales. No monthly fee.
@@ -43,7 +43,7 @@
 - Legal: Grievance Officer Dinesh Kalia, kaliadineshshitish@gmail.com, +91 97798 82240. Acknowledgement within 48 hours, resolution within 15 days.
 
 ## Contact
-- Website: https://creatormarket-nu.vercel.app/
+- Website: https://creatormarket.co.in/
 - Support: creatormarket.support@gmail.com
 - Owner: kaliadineshshitish@gmail.com
 - Operated by Dinesh Kalia, Amritsar, Punjab, India.

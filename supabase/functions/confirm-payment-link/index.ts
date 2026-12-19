@@ -21,7 +21,7 @@ function page(title: string, body: string, ok: boolean) {
     + '<div style="font-size:44px">' + (ok ? '✅' : '⚠️') + '</div>'
     + '<h1 style="font-size:1.35rem;margin:10px 0">' + title + '</h1>'
     + '<p style="color:#98a2b8;line-height:1.6">' + body + '</p>'
-    + '<p style="margin-top:22px"><a href="https://creatormarket-nu.vercel.app/" style="color:#8b9bff">Go to CreatorMarket &rarr;</a></p>'
+    + '<p style="margin-top:22px"><a href="https://creatormarket.co.in/" style="color:#8b9bff">Go to CreatorMarket &rarr;</a></p>'
     + '</div></body></html>';
   return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
