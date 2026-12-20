@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="hi-IN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Due Date Calculator in Hindi — LMP se Delivery Date</title>
+<meta name="description" content="Due date calculator — apni last period (LMP) ki date daalein aur anumanit delivery date turant dekhein. 280 din ka Naegele rule, Hinglish me samjhaya. Free, koi signup nahi." />
+<link rel="canonical" href="https://creatormarket.co.in/maasathi/due-date-calculator" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://creatormarket.co.in/maasathi/due-date-calculator" />
+<meta property="og:title" content="Due date calculator — LMP se delivery date nikalein" />
+<meta property="og:description" content="Last period ki date daalein aur anumanit delivery date turant dekhein. 280 din ka Naegele rule, Hinglish me. Free, koi signup nahi." />
+<meta name="theme-color" content="#7c3aed" />
+<link rel="stylesheet" href="css/styles.css" />
+<style>
+  .doc{max-width:720px;margin:0 auto;padding:20px 18px 60px}
+  .doc h1{font-size:1.5rem;line-height:1.3;margin:.2rem 0 .8rem}
+  .doc h2{margin-top:1.8rem;font-size:1.08rem}
+  .doc h3{margin-top:1.2rem;font-size:.98rem}
+  .doc p,.doc li{font-size:.93rem;color:#2a2740;line-height:1.65}
+  .doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.86rem}
+  .doc th,.doc td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  .doc th{background:#f4efff;font-weight:600}
+  .doc .nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0;font-size:.85rem}
+  .doc .nav a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;text-decoration:none;color:var(--primary)}
+  .doc footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+  .edd{background:#f7f5ff;border:1px solid #e2dbff;border-radius:16px;padding:16px;margin:18px 0}
+  .edd label{display:block;font-size:.8rem;font-weight:600;margin-bottom:6px;color:#4b3f8f}
+  .edd input{width:100%;padding:12px;border:1px solid #d8d2ee;border-radius:10px;font-size:1rem;background:#fff}
+  .edd button{width:100%;margin-top:10px;padding:13px;border:0;border-radius:10px;background:#7c3aed;color:#fff;font-size:.95rem;font-weight:700}
+  .edd .out{margin-top:14px;font-size:.95rem;line-height:1.6}
+  .edd .out b{color:#7c3aed}
+  .edd .hint{font-size:.78rem;color:#6b6383;margin:8px 0 0}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Maasathi","item":"https://creatormarket.co.in/maasathi"},{"@type":"ListItem","position":2,"name":"Due date calculator","item":"https://creatormarket.co.in/maasathi/due-date-calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Due date kaise nikalti hai?","acceptedAnswer":{"@type":"Answer","text":"Last period (LMP) ke pehle din se 280 din — yaani 40 hafte — jode jaate hain. Ise Naegele ka rule kehte hain. Agar aapka cycle 28 din ka nahi hai, to doctor adjust kar sakte hain."}},{"@type":"Question","name":"Kya due date exact hoti hai?","acceptedAnswer":{"@type":"Answer","text":"Nahi. Sirf lagbhag 4% babies exactly due date par paida hote hain. Zyadatar deliveries due date se do hafte pehle ya do hafte baad, 37 se 42 hafte ke beech hoti hain."}},{"@type":"Question","name":"LMP aur conception me farak kya hai?","acceptedAnswer":{"@type":"Answer","text":"LMP last period ka pehla din hai. Conception ovulation ke din hota hai, jo aksar LMP ke 14 din baad hota hai. Isi liye pregnancy ki ginti LMP se hoti hai — is samay aap 2 hafte pregnant hoti hain par conception abhi hua hi nahi."}},{"@type":"Question","name":"Scan ki date due date se alag kyun hoti hai?","acceptedAnswer":{"@type":"Answer","text":"Pehla scan (aksar 8-13 hafte) baby ka size naap kar date batata hai. Pehle trimester me yeh LMP se zyada sahi hota hai, kyunki har cycle ki length alag hoti hai. Doctor usually scan wali date follow karte hain."}},{"@type":"Question","name":"37 hafte se pehle delivery ho jaye to?","acceptedAnswer":{"@type":"Answer","text":"37 hafte se pehle delivery premature kehlati hai aur doctor ki nigrani zaroori hoti hai. Turant hospital jaayein — yeh app ka kaam nahi, doctor ka faisla hai."}},{"@type":"Question","name":"Yeh calculator free hai?","acceptedAnswer":{"@type":"Answer","text":"Haan. Due date calculator free hai, offline chalta hai, aur koi account nahi maangta. Aapki date kahin save ya share nahi hoti."}}]}</script>
+</head>
+<body>
+<div class="doc">
+<p style="margin:0 0 14px"><a href="/maasathi" style="text-decoration:none;font-weight:800;color:#7c3aed">Maasathi</a> <span class="tiny muted">— pregnancy tracker</span></p>
+<h1>Due date calculator — LMP se delivery date nikalein</h1>
+<p class="lead">Apni last period ka pehla din daalein aur anumanit delivery date turant dekhein. Neeche yeh bhi samjhaya hai ki yeh date kaise nikalti hai, scan wali date se alag kyun hoti hai, aur kitna bharosa karna chahiye.</p>
+
+<p class="tiny muted" style="background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 12px;margin:14px 0"><b>Yeh medical advice nahi hai.</b> Yeh page general jaankari ke liye hai, aur kisi doctor ne ise review nahi kiya. Har pregnancy alag hoti hai — apne doctor ki salah hi aakhri hai. Kuch bhi galat lage to bina der unse milein.</p>
+
+<div class="edd">
+  <label for="eddLmp">Last period (LMP) ka pehla din</label>
+  <input type="date" id="eddLmp" />
+  <button type="button" id="eddCalcBtn">Due date nikalein</button>
+  <div class="out" id="eddResult"></div>
+  <p class="hint">Aapki date sirf aapke phone par rehti hai — kahin bheji nahi jaati.</p>
+</div>
+
+<h2>Due date kaise nikalti hai</h2>
+<p>Sabse purana aur sabse zyada use hone wala tarika <b>Naegele ka rule</b> hai: last period ke pehle din se <b>280 din</b> — yaani 40 hafte — aage ginein. Bas.</p>
+<p>Iska matlab yeh hai ki pregnancy ki ginti <b>LMP ke pehle din se</b> shuru hoti hai, conception se nahi. Isi liye jab koi kehta hai "2 hafte pregnant hain", tab conception abhi hua hi nahi hota — ovulation uske lagbhag 14 din baad hota hai.</p>
+<p>Yeh ajeeb lagta hai, par iske peeche ek saaf wajah hai: LMP ki date zyadatar mahilaon ko pata hoti hai. Conception ki date kisi ko pata nahi hoti. Isliye poora medical system LMP par chalta hai.</p>
+
+<h2>LMP kya hai, aur kyun 28 din maan liye jaate hain</h2>
+<p>LMP ka matlab <b>last menstrual period</b> — aakhri periods ka pehla din. 280 din ka hisaab 28 din ke cycle par bana hai.</p>
+<p>Par har mahila ka cycle alag hota hai. 21 din se 35 din tak normal mana jata hai. Agar aapka cycle 28 din se lamba hai, to ovulation bhi baad me hota hai, aur asli due date kuch din aage khisak jaati hai. Isi liye 28 din se bahut alag cycle ho to doctor adjust karte hain.</p>
+
+<h2>Scan ki date alag kyun hoti hai</h2>
+<p>Pehla ultrasound — aksar <b>8 se 13 hafte</b> ke beech — baby ke size (crown-rump length) se age batata hai. Pehle trimester me baby ka size har hafte ek jaisa badhta hai, isliye yeh naap kaafi sahi hoti hai.</p>
+<p>Isi wajah se zyadatar doctors <b>scan wali date</b> ko final maante hain, LMP wali ko nahi. Agar dono me ek hafte se zyada ka farak ho, to scan wali date jeet jaati hai.</p>
+<p>Iska matlab yeh bhi hai: jo due date aap aaj calculator se nikalti hain, woh pehla anumaan hai — pehle scan ke baad badal sakti hai.</p>
+
+<h2>Due date kitni sahi hoti hai</h2>
+<p>Seedhi baat: bahut sahi nahi. Sirf lagbhag <b>4% babies</b> exactly due date par paida hote hain.</p>
+<table>
+<tr><th>Hafte</th><th>Kya kehlata hai</th><th>Matlab</th></tr>
+<tr><td>37 se pehle</td><td>Preterm</td><td>Doctor ki nigrani zaroori. Turant hospital.</td></tr>
+<tr><td>37–38</td><td>Early term</td><td>Safe, par doctor thoda intezar kar sakte hain.</td></tr>
+<tr><td>39–40</td><td>Full term</td><td>Sabse aaram wala window.</td></tr>
+<tr><td>41</td><td>Late term</td><td>Monitoring badh jaati hai.</td></tr>
+<tr><td>42 se aage</td><td>Post term</td><td>Doctor delivery ka faisla karte hain.</td></tr>
+</table>
+<p>Yaani "due date" ek din nahi, ek <b>window</b> hai — 37 se 42 hafte. Isliye bag 36 hafte tak ready rakhna behtar hai.</p>
+
+<h2>Kis hafte me kaunse test</h2>
+<p>Due date pata hone ka sabse bada fayda yahi hai — test ki window miss nahi hoti. Yeh schedule India ke general practice ke hisaab se hai; aapke doctor ka plan thoda alag ho sakta hai.</p>
+<table>
+<tr><th>Hafte</th><th>Test / scan</th><th>Kyun</th></tr>
+<tr><td>6–8</td><td>Dating scan</td><td>Pregnancy confirm, due date set</td></tr>
+<tr><td>11–13+6</td><td>NT scan + double marker</td><td>Down syndrome screening. Window strict hai.</td></tr>
+<tr><td>18–22</td><td>Anomaly scan</td><td>Baby ke organs ki detail check</td></tr>
+<tr><td>24–28</td><td>GTT (sugar test)</td><td>Gestational diabetes</td></tr>
+<tr><td>28–32</td><td>Growth scan</td><td>Baby ka weight aur position</td></tr>
+<tr><td>36–37</td><td>Final scan + GBS</td><td>Delivery ka plan</td></tr>
+</table>
+
+<h2>Cycle regular nahi hai to</h2>
+<p>PCOS, thyroid, ya irregular periods wali mahilaon ke liye LMP wala hisaab kamzor hota hai. Aise me pehla scan hi asli date deta hai. Agar aapko apne cycle ki length pata nahi, to bhi yahi karein — calculator ko sirf shuruaati anumaan maanein.</p>
+
+<h2>Due date ke baad baby na aaye to</h2>
+<p>41 hafte ke baad doctor monitoring badha dete hain — NST, fluid check, aur kabhi induction ki baat. Yeh intezar ka waqt nahi hota; doctor se poochte rahein. Ghabrane ki baat aksar nahi hoti, par ignore karna bhi theek nahi.</p>
+
+<h2>App me aage kya karein</h2>
+<p>Due date mil gayi? Use Maasathi me daal dein — phir hafta, symptoms, kicks aur appointments sab usi date se apne aap chalenge. App me 11 Indian languages hain, aur data sirf aapke phone me rehta hai.</p>
+
+<h2>Common sawaal</h2>
+<h3>Due date kaise nikalti hai?</h3>
+<p>LMP ke pehle din se 280 din jode jaate hain — Naegele ka rule. Cycle 28 din se alag ho to doctor adjust karte hain.</p>
+<h3>Kya due date exact hoti hai?</h3>
+<p>Nahi. Sirf lagbhag 4% babies exactly due date par hote hain. 37 se 42 hafte normal window hai.</p>
+<h3>LMP aur conception me farak kya hai?</h3>
+<p>LMP last period ka pehla din hai. Conception ovulation ke din, aksar LMP ke 14 din baad. Isliye pregnancy ki ginti LMP se hoti hai.</p>
+<h3>Scan ki date alag kyun hoti hai?</h3>
+<p>Pehla scan baby ke size se age batata hai, jo pehle trimester me zyada sahi hota hai. Doctors aksar scan wali date follow karte hain.</p>
+<h3>37 hafte se pehle delivery ho jaye to?</h3>
+<p>Preterm kehlati hai. Turant hospital jaayein — yeh doctor ka faisla hai, app ka nahi.</p>
+
+<div class="nav">
+  <a href="/maasathi/week-by-week">Week by week guide</a>
+  <a href="/maasathi/kick-counter">Kick counter</a>
+  <a href="/maasathi/contraction-timer">Contraction timer</a>
+  <a href="/maasathi/appointment-log">Appointment log</a>
+  <a href="/maasathi/mamata-card">Mamata Card</a>
+</div>
+
+<footer>
+  <p><b>Medical disclaimer:</b> Maasathi ek tracking aur jaankari tool hai. Yeh medical advice,
+  diagnosis ya ilaaj nahi deta. Kisi bhi pregnancy sambandhi faisle ke liye qualified doctor se
+  salah lein. Emergency me turant hospital jaayein.</p>
+  <p>Maasathi aapka data aapke phone me hi rakhti hai — koi account nahi, koi server nahi.
+  <a href="/maasathi/privacy">Privacy policy</a></p>
+  <p>Banaya <b><a href="/maasathi/dinesh-kalia">Dinesh Kalia</a></b>, Amritsar, Punjab. Sawal ho to
+  <a href="mailto:creatormarket.support@gmail.com">creatormarket.support@gmail.com</a></p>
+</footer>
+</div>
+<div style="padding:0 20px 34px;display:flex;justify-content:center"><a href="https://www.producthunt.com/products/maasathi?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-maasathi" target="_blank" rel="noopener noreferrer"><img alt="Maasathi - Pregnancy tracker in 11 Indian languages, on your phone | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1350628&amp;theme=light&amp;t=1796752645942"></a></div>
+<script src="js/due-date.js" defer></script>
+</body>
+</html>
