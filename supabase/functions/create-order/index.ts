@@ -18,8 +18,8 @@ const API_VERSION = '2023-08-01';
 const DEFAULT_COMMISSION = 10;
 
 const PLAN_CATALOG: Record<string, { amount: number; label: string }> = {
-  creator: { amount: 299, label: 'CreatorMarket Creator Pass — 30 days' },
-  pro: { amount: 599, label: 'CreatorMarket Pro Pass — 30 days' },
+  creator: { amount: 149, label: 'CreatorMarket Creator Pass — 30 days' },
+  pro: { amount: 299, label: 'CreatorMarket Pro Pass — 30 days' },
 };
 const PROMO_CATALOG: Record<string, number> = { '1': 99, '3': 199, '7': 499 };
 

@@ -931,29 +931,29 @@ img { -webkit-backface-visibility: hidden; }
       <div class="price-card featured">
         <span class="planbadge">CREATOR</span>
         <h3>Creator Pass</h3>
-        <div class="amount">₹299<small> / 30 days</small></div>
+        <div class="amount">₹149<small> / 30 days</small></div>
         <ul>
-          <li>100 AI generations</li>
+          <li>300 AI replies a month</li>
           <li>Advanced prompt creation</li>
           <li>Hooks, titles, captions &amp; hashtags</li>
           <li>Creator workflow tools</li>
           <li>Priority feature access</li>
         </ul>
-        <button class="btn btn-primary btn-block" onclick="startPlan('creator')">Pay ₹299 — 30-day pass</button>
+        <button class="btn btn-primary btn-block" onclick="startPlan('creator')">Pay ₹149 — 30-day pass</button>
         <p class="note">One-time 30-day pass. Pay by UPI or PayPal. Renew manually when it ends.</p>
       </div>
       <div class="price-card">
         <span class="planbadge">PRO</span>
         <h3>Pro Pass</h3>
-        <div class="amount">₹599<small> / 30 days</small></div>
+        <div class="amount">₹299<small> / 30 days</small></div>
         <ul>
-          <li>500 AI generations</li>
+          <li>300 AI replies a month</li>
           <li>All creator AI tools</li>
           <li>Premium prompt workflows</li>
           <li>More automation features</li>
           <li>Priority support</li>
         </ul>
-        <button class="btn btn-primary btn-block" onclick="startPlan('pro')">Pay ₹599 — 30-day pass</button>
+        <button class="btn btn-primary btn-block" onclick="startPlan('pro')">Pay ₹299 — 30-day pass</button>
         <p class="note">One-time 30-day pass. Pay by UPI or PayPal. Renew manually when it ends.</p>
       </div>
     </div>
@@ -2463,7 +2463,7 @@ async function startCheckout(productId) {
 }
 
 async function startPlan(plan) {
-  const amount = plan === 'pro' ? 599 : 299;
+  const amount = plan === 'pro' ? 299 : 149;
   await refreshCurrentUser();
   if (!requireLogin()) return;
   openPayModal({
