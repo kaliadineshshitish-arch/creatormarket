@@ -1,5 +1,23 @@
 // ai-tools — content-pack and prompt-creator, powered by Sarvam AI (api.sarvam.ai).
-import { json, handleOptions } from '../_shared/cors.ts';
+import { createClient } from 'npm:@supabase/supabase-js@2';
+
+// Kept inline rather than imported from ../_shared so this function can be
+// deployed on its own without the CLI bundling the parent folder.
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+};
+function json(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+  });
+}
+function handleOptions(req: Request): Response | null {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+  return null;
+}
 
 function env(k: string) { return String(Deno.env.get(k) || '').trim(); }
 const MODEL = () => env('SARVAM_MODEL') || 'sarvam-105b';
@@ -52,6 +70,51 @@ async function chat(system: string, user: string, temperature: number): Promise<
   throw new Error(lastMsg || 'The AI could not generate a reply. Please try again.');
 }
 
+
+const FREE_LIMIT = () => Number(env('AI_FREE_LIMIT') || 10);
+const PAID_LIMIT = () => Number(env('AI_PAID_LIMIT') || 300);
+
+// Every AI call costs one credit, counted on the server so clearing the browser
+// cannot reset it. Logged out means no call at all. A paid pass bought in the
+// last 30 days raises the monthly ceiling.
+async function takeQuota(req: Request): Promise<{ used?: number; limit?: number; error?: Response }> {
+  const url = env('SUPABASE_URL');
+  const service = env('SUPABASE_SERVICE_ROLE_KEY');
+  if (!url || !service) return { error: json({ message: 'Usage tracking is not configured.' }, 503) };
+
+  const token = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '').trim();
+  if (!token) return { error: json({ code: 'login_required', message: 'AI tools ke liye log in karo.' }, 401) };
+
+  const admin = createClient(url, service);
+  const { data: userData, error: userErr } = await admin.auth.getUser(token);
+  const user = userData && userData.user;
+  if (userErr || !user) return { error: json({ code: 'login_required', message: 'Session khatam ho gaya. Dobara log in karo.' }, 401) };
+
+  const month = new Date().toISOString().slice(0, 7);
+  const since = new Date(Date.now() - 30 * 864e5).toISOString();
+  const { data: paid } = await admin.from('orders')
+    .select('id').eq('buyer_id', user.id).eq('status', 'paid')
+    .in('kind', ['creator', 'pro', 'cmpro']).gte('created_at', since).limit(1);
+  const limit = (paid && paid.length) ? PAID_LIMIT() : FREE_LIMIT();
+
+  const { data: n, error: qErr } = await admin.rpc('ai_quota_take', {
+    p_user: user.id, p_month: month, p_limit: limit,
+  });
+  if (qErr) return { error: json({ message: 'Usage check failed.' }, 500) };
+
+  const used = Number(n);
+  if (used < 0) {
+    return {
+      error: json({
+        code: 'limit',
+        message: `Is mahine ke ${limit} AI uses poore ho gaye.`,
+        used: Math.abs(used), limit, upgrade: '/pricing',
+      }, 403),
+    };
+  }
+  return { used, limit };
+}
+
 Deno.serve(async (req) => {
   const pre = handleOptions(req);
   if (pre) return pre;
@@ -59,6 +122,9 @@ Deno.serve(async (req) => {
 
   const key = env('SARVAM_API_KEY');
   if (!key) return json({ message: 'AI is not configured yet. Add SARVAM_API_KEY in your Supabase function secrets.' }, 503);
+
+  const quota = await takeQuota(req);
+  if (quota.error) return quota.error;
 
   try {
     const body = await req.json().catch(() => ({}));
@@ -71,7 +137,7 @@ Deno.serve(async (req) => {
       const p = PLATFORM_NAMES[platform] || 'social media';
       const system = `You are CreatorMarket, a practical content strategist. Create platform-native content for ${p}. Do not claim to have watched a video unless the user supplied a transcript. Keep it useful, concise and ready to edit. Return plain text with sections: HOOKS (3), TITLE/CAPTION, CTA, HASHTAGS (8-10), VIDEO IDEA. For Facebook prioritise conversational value; Instagram prioritise Reels caption and save/share CTA; TikTok prioritise a fast first-second hook and short caption; YouTube prioritise title, opening hook and Shorts structure.`;
       const content = await chat(system, `Create a ${p} content pack for this topic:\n${topic}`, 0.7);
-      return json({ content });
+      return json({ content, used: quota.used, limit: quota.limit });
     }
 
     if (mode === 'prompt-creator') {

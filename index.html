@@ -1493,6 +1493,16 @@ async function callFunction(name, body) {
   });
   let data = {};
   try { data = await res.json(); } catch (e) {}
+  // The AI tools need a signed-in user and a monthly allowance. Say so once,
+  // here, instead of in every tool's own error handler.
+  if (name === 'ai-tools' && !res.ok) {
+    if (data && data.code === 'login_required') {
+      try { openModal('authModal'); } catch (e) {}
+    } else if (data && data.code === 'limit') {
+      toast(data.message || 'AI uses poore ho gaye.');
+      setTimeout(function () { location.href = '/pricing'; }, 1200);
+    }
+  }
   return { ok: res.ok, status: res.status, data };
 }
 
