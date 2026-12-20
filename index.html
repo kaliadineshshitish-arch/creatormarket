@@ -2637,7 +2637,14 @@ const HASHTAGS = {
   business: ['#startupindia','#smallbusinessindia','#entrepreneurindia','#businessideas','#indianstartups','#businessgrowth','#digitalindia','#marketingtips','#solopreneur','#sidehustle','#businessowner','#startuplife','#msmeindia','#onlinbusiness','#businessstrategy','#salesgrowth','#entrepreneurlife','#makeinindia','#businesscoach','#freelancerindia','#reelsindia','#explorepage','#viralreels','#businesstips','#growthhacking'],
 };
 
+function requireLogin() {
+  if (currentUser) return true;
+  toast('Use karne ke liye log in karo.');
+  try { openModal('authModal'); } catch (e) {}
+  return false;
+}
 function findHashtags() {
+  if (!requireLogin()) return;
   const niche = document.getElementById('htNiche').value;
   const count = Math.max(10, Math.min(30, Number(document.getElementById('htCount').value) || 25));
   const pool = HASHTAGS[niche] || HASHTAGS.general;
@@ -2691,6 +2698,7 @@ function makeCaption() {
 }
 
 function calcRate() {
+  if (!requireLogin()) return;
   const followers = Math.max(0, Number(document.getElementById('brFollowers').value) || 0);
   const er = Math.max(0, Number(document.getElementById('brEr').value) || 0);
   const cpm = Number(document.getElementById('brNiche').value) || 80;
@@ -2716,6 +2724,7 @@ function calcRate() {
 
 let lastInvoice = '';
 function makeInvoice() {
+  if (!requireLogin()) return;
   const from = document.getElementById('invFrom').value.trim() || 'Your name';
   const to = document.getElementById('invTo').value.trim() || 'Client name';
   const work = document.getElementById('invWork').value.trim() || 'Creative work';
@@ -2765,6 +2774,7 @@ const CTA_VERBS = ['comment','save','share','follow','link','dm','message','try'
 const CTA_LAZY = ['like and subscribe','like, share and subscribe','plz subscribe','please subscribe','thik laga to like karo'];
 
 function checkScript() {
+  if (!requireLogin()) return;
   const hook = (document.getElementById('vsHook').value || '').trim();
   const body = (document.getElementById('vsBody').value || '').trim();
   const cta  = (document.getElementById('vsCta').value || '').trim();
