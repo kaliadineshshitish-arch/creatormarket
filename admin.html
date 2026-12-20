@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CreatorMarket — owner stats</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0f1a;color:#e8eefc;font:15px/1.55 system-ui,Arial;padding:16px}
+.wrap{max-width:900px;margin:auto}h1{font-size:22px;margin:0 0 4px}.muted{color:#93a4c4;font-size:13px}
+.card{background:#131a2b;border:1px solid #24304a;border-radius:14px;padding:16px;margin:14px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}input{flex:1;min-width:180px;background:#0b1424;color:#fff;border:1px solid #2c3a58;border-radius:10px;padding:11px}
+button{background:#73adff;color:#06152b;font-weight:800;border:0;border-radius:10px;padding:11px 16px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid #1e2a42}
+th{color:#93a4c4;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.big{font-size:26px;font-weight:800}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Owner stats</h1>
+  <p class="muted">Only the account whose profile role is <b>admin</b> can load this.</p>
+
+  <section class="card" id="loginBox">
+    <div class="row">
+      <input id="email" type="email" placeholder="email" autocomplete="username">
+      <input id="pass" type="password" placeholder="password" autocomplete="current-password">
+      <button id="loginBtn">Log in</button>
+    </div>
+    <p class="muted" id="msg" style="margin:10px 0 0"></p>
+  </section>
+
+  <section id="dash" class="hide">
+    <div class="card"><div class="muted">Accounts</div><div class="big" id="users">—</div>
+      <div class="muted" style="margin-top:6px">Creators: <b id="creators">—</b> · AI replies this month: <b id="aiUsed">—</b> (<span id="month"></span>)</div></div>
+
+    <div class="card"><div class="muted" style="margin-bottom:8px">Signups by source</div>
+      <table><thead><tr><th>Source</th><th>Signups</th></tr></thead><tbody id="sources"></tbody></table></div>
+
+    <div class="card"><div class="muted" style="margin-bottom:8px">Tool usage this month</div>
+      <table><thead><tr><th>Tool</th><th>Uses</th></tr></thead><tbody id="tools"></tbody></table></div>
+
+    <div class="card"><div class="muted" style="margin-bottom:8px">Recent accounts</div>
+      <table><thead><tr><th>Name</th><th>Role</th><th>Source</th><th>Joined</th></tr></thead><tbody id="recent"></tbody></table></div>
+
+    <button id="reload" style="margin-top:6px">Reload</button>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://eqwmsjsqrhgyfpyssfop.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_wYc_3ArDw5ghAcgYYxX_DA_LsrI4CsE';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const day = (v) => (v ? new Date(v).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: '2-digit' }) : '—');
+
+async function load() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { $('loginBox').classList.remove('hide'); $('dash').classList.add('hide'); return; }
+  const res = await fetch(SUPABASE_URL + '/functions/v1/admin-stats', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY, Authorization: 'Bearer ' + session.access_token },
+  });
+  const d = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    $('msg').textContent = d.message || 'Could not load.';
+    if (res.status === 403) { $('msg').textContent = 'Yeh account admin nahi hai.'; await sb.auth.signOut(); }
+    $('loginBox').classList.remove('hide'); $('dash').classList.add('hide');
+    return;
+  }
+  $('loginBox').classList.add('hide'); $('dash').classList.remove('hide');
+  $('users').textContent = d.totals.users;
+  $('creators').textContent = d.totals.creators;
+  $('aiUsed').textContent = d.totals.aiRepliesThisMonth;
+  $('month').textContent = d.month;
+  $('sources').innerHTML = d.signupSources.length
+    ? d.signupSources.map((r) => `<tr><td>${esc(r.source)}</td><td>${r.count}</td></tr>`).join('')
+    : '<tr><td colspan="2" class="muted">No data yet.</td></tr>';
+  $('tools').innerHTML = d.toolUsage.length
+    ? d.toolUsage.map((r) => `<tr><td>${esc(r.tool)}</td><td>${r.uses}</td></tr>`).join('')
+    : '<tr><td colspan="2" class="muted">No data yet.</td></tr>';
+  $('recent').innerHTML = d.recent.map((r) => `<tr><td>${esc(r.name)}</td><td>${esc(r.role)}</td><td>${esc(r.source || '—')}</td><td>${day(r.joined)}</td></tr>`).join('');
+}
+
+$('loginBtn').addEventListener('click', async () => {
+  $('msg').textContent = 'Checking…';
+  const { error } = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('pass').value });
+  if (error) { $('msg').textContent = error.message; return; }
+  $('msg').textContent = '';
+  load();
+});
+$('reload').addEventListener('click', load);
+load();
+</script>
+</body>
+</html>
