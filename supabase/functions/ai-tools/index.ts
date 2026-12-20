@@ -140,6 +140,15 @@ Deno.serve(async (req) => {
       const p = PLATFORM_NAMES[platform] || 'social media';
       const system = `You are CreatorMarket, a practical content strategist. Create platform-native content for ${p}. Do not claim to have watched a video unless the user supplied a transcript. Keep it useful, concise and ready to edit. Return plain text with sections: HOOKS (3), TITLE/CAPTION, CTA, HASHTAGS (8-10), VIDEO IDEA. For Facebook prioritise conversational value; Instagram prioritise Reels caption and save/share CTA; TikTok prioritise a fast first-second hook and short caption; YouTube prioritise title, opening hook and Shorts structure.`;
       const content = await chat(system, `Create a ${p} content pack for this topic:\n${topic}`, 0.7);
+      // Which tool gets used, as a monthly count — no text, no per-click log.
+      try {
+        if (quota.user && quota.month) {
+          const admin = createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'));
+          await admin.rpc('tool_usage_bump_for', { p_user: quota.user, p_tool: mode, p_month: quota.month });
+        }
+      } catch (usageErr) {
+        console.error('tool usage bump failed:', usageErr);
+      }
       return json({ content, used: quota.used, limit: quota.limit });
     }
 

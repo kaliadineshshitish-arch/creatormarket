@@ -1326,7 +1326,7 @@ async function continueAuth() {
   const msg1 = String((e1 && e1.message) || '');
   if (/invalid login credentials/i.test(msg1)) {
     // 3) no account yet? create one.
-    const { data: d2, error: e2 } = await supabaseClient.auth.signUp({ email, password });
+    const { data: d2, error: e2 } = await supabaseClient.auth.signUp({ email, password, options: { data: { signup_source: signupSource() } } });
     if (!e2 && d2 && d2.session) {
       currentUser = d2.user; updateAuthButton(); closeModal('authModal');
       setAuthMsg('✅ Account ban gaya — logged in.', 'ok'); toast('✅ Account ban gaya.');
@@ -1351,12 +1351,26 @@ async function signUpUser() {
   const email = document.getElementById('authEmail').value.trim();
   const password = document.getElementById('authPassword').value;
   if (!email || password.length < 6) { setAuthMsg('Enter a valid email and a password of at least 6 characters.', 'error'); return; }
-  const { data, error } = await supabaseClient.auth.signUp({ email, password });
+  const { data, error } = await supabaseClient.auth.signUp({ email, password, options: { data: { signup_source: signupSource() } } });
   if (error) { const m = 'Could not create the account. Please check your details — or log in if you already have one.'; setAuthMsg(m, 'error'); toast(m); return; }
   if (data?.session) { currentUser = data.user; updateAuthButton(); closeModal('authModal'); setAuthMsg('✅ Account created and logged in.', 'ok'); toast('✅ Account created and logged in.'); }
   else setAuthMsg('✅ Account created. Please confirm via the email we sent, then log in.', 'ok');
 }
 async function signOutUser() { if (supabaseClient) await supabaseClient.auth.signOut(); currentUser = null; updateAuthButton(); const _ps = document.getElementById('privacySection'); if (_ps) _ps.style.display = 'none'; try { await loadProductsFromSupabase(); } catch (e) {} closeModal('authModal'); toast('Logged out.'); }
+// Where this visit came from, kept once on the profile at signup so we can tell
+// which channel actually brings people. Nothing else about the visitor is stored.
+function signupSource() {
+  try {
+    const p = new URLSearchParams(location.search);
+    const utm = p.get('utm_source') || p.get('ref') || '';
+    if (utm) return String(utm).slice(0, 60);
+    if (document.referrer) {
+      const h = new URL(document.referrer).hostname.replace(/^www\./, '');
+      if (h && h !== location.hostname) return h.slice(0, 60);
+    }
+    return 'direct';
+  } catch (e) { return 'unknown'; }
+}
 function requireLogin() { if (currentUser) return true; openAuthModal(); setTimeout(() => setAuthMsg('Please log in or create an account to continue.', 'error'), 120); return false; }
 
 /* ---------- Guest checkout (account auto-created, no password) ---------- */
@@ -1373,7 +1387,7 @@ async function startGuestCheckout() {
   const name = (document.getElementById('guestName')?.value || '').trim();
   const pass = 'cm-' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2) + 'A1!';
   try {
-    const { error } = await supabaseClient.auth.signUp({ email, password: pass, options: { data: { full_name: name } } });
+    const { error } = await supabaseClient.auth.signUp({ email, password: pass, options: { data: { full_name: name, signup_source: signupSource() } } });
     if (error) {
       if (/already|registered|exists/i.test(String(error.message || ''))) {
         toast('This email already has an account — sending you a login link…');
@@ -2639,6 +2653,10 @@ const HASHTAGS = {
 
 function findHashtags() {
   if (!requireLogin()) return;
+  try {
+    const _m = new Date().toISOString().slice(0, 7);
+    supabaseClient.rpc('tool_usage_bump', { p_tool: 'hashtags', p_month: _m });
+  } catch (e) {}
   const niche = document.getElementById('htNiche').value;
   const count = Math.max(10, Math.min(30, Number(document.getElementById('htCount').value) || 25));
   const pool = HASHTAGS[niche] || HASHTAGS.general;
@@ -2693,6 +2711,10 @@ function makeCaption() {
 
 function calcRate() {
   if (!requireLogin()) return;
+  try {
+    const _m = new Date().toISOString().slice(0, 7);
+    supabaseClient.rpc('tool_usage_bump', { p_tool: 'rate-calculator', p_month: _m });
+  } catch (e) {}
   const followers = Math.max(0, Number(document.getElementById('brFollowers').value) || 0);
   const er = Math.max(0, Number(document.getElementById('brEr').value) || 0);
   const cpm = Number(document.getElementById('brNiche').value) || 80;
@@ -2719,6 +2741,10 @@ function calcRate() {
 let lastInvoice = '';
 function makeInvoice() {
   if (!requireLogin()) return;
+  try {
+    const _m = new Date().toISOString().slice(0, 7);
+    supabaseClient.rpc('tool_usage_bump', { p_tool: 'invoice', p_month: _m });
+  } catch (e) {}
   const from = document.getElementById('invFrom').value.trim() || 'Your name';
   const to = document.getElementById('invTo').value.trim() || 'Client name';
   const work = document.getElementById('invWork').value.trim() || 'Creative work';
@@ -2769,6 +2795,10 @@ const CTA_LAZY = ['like and subscribe','like, share and subscribe','plz subscrib
 
 function checkScript() {
   if (!requireLogin()) return;
+  try {
+    const _m = new Date().toISOString().slice(0, 7);
+    supabaseClient.rpc('tool_usage_bump', { p_tool: 'script-checker', p_month: _m });
+  } catch (e) {}
   const hook = (document.getElementById('vsHook').value || '').trim();
   const body = (document.getElementById('vsBody').value || '').trim();
   const cta  = (document.getElementById('vsCta').value || '').trim();
