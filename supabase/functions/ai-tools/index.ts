@@ -77,7 +77,7 @@ const PAID_LIMIT = () => Number(env('AI_PAID_LIMIT') || 300);
 // Every AI call costs one credit, counted on the server so clearing the browser
 // cannot reset it. Logged out means no call at all. A paid pass bought in the
 // last 30 days raises the monthly ceiling.
-async function takeQuota(req: Request): Promise<{ used?: number; limit?: number; error?: Response }> {
+async function takeQuota(req: Request): Promise<{ used?: number; limit?: number; user?: string; month?: string; error?: Response }> {
   const url = env('SUPABASE_URL');
   const service = env('SUPABASE_SERVICE_ROLE_KEY');
   if (!url || !service) return { error: json({ message: 'Usage tracking is not configured.' }, 503) };
@@ -112,7 +112,7 @@ async function takeQuota(req: Request): Promise<{ used?: number; limit?: number;
       }, 403),
     };
   }
-  return { used, limit };
+  return { used, limit, user: user.id, month };
 }
 
 Deno.serve(async (req) => {
@@ -284,6 +284,15 @@ Return plain text, one bio per block separated by a blank line, numbered 1-5. No
     return json({ message: 'Unknown mode.' }, 400);
   } catch (e) {
     console.error('ai-tools error:', e);
+    // The credit was taken before generating; give it back when nothing came of it.
+    try {
+      if (quota.user && quota.month) {
+        const admin = createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'));
+        await admin.rpc('ai_quota_refund', { p_user: quota.user, p_month: quota.month });
+      }
+    } catch (refundErr) {
+      console.error('quota refund failed:', refundErr);
+    }
     return json({ message: (e as Error).message || 'Unable to generate content right now.' }, 500);
   }
 });
