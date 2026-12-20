@@ -2637,12 +2637,6 @@ const HASHTAGS = {
   business: ['#startupindia','#smallbusinessindia','#entrepreneurindia','#businessideas','#indianstartups','#businessgrowth','#digitalindia','#marketingtips','#solopreneur','#sidehustle','#businessowner','#startuplife','#msmeindia','#onlinbusiness','#businessstrategy','#salesgrowth','#entrepreneurlife','#makeinindia','#businesscoach','#freelancerindia','#reelsindia','#explorepage','#viralreels','#businesstips','#growthhacking'],
 };
 
-function requireLogin() {
-  if (currentUser) return true;
-  toast('Use karne ke liye log in karo.');
-  try { openModal('authModal'); } catch (e) {}
-  return false;
-}
 function findHashtags() {
   if (!requireLogin()) return;
   const niche = document.getElementById('htNiche').value;
