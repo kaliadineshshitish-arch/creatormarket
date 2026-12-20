@@ -72,7 +72,8 @@ async function chat(system: string, user: string, temperature: number): Promise<
 
 
 const FREE_LIMIT = () => Number(env('AI_FREE_LIMIT') || 10);
-const PAID_LIMIT = () => Number(env('AI_PAID_LIMIT') || 300);
+const CREATOR_LIMIT = () => Number(env('AI_CREATOR_LIMIT') || 300);
+const PRO_LIMIT = () => Number(env('AI_PRO_LIMIT') || 1000);
 
 // Every AI call costs one credit, counted on the server so clearing the browser
 // cannot reset it. Logged out means no call at all. A paid pass bought in the
@@ -93,9 +94,11 @@ async function takeQuota(req: Request): Promise<{ used?: number; limit?: number;
   const month = new Date().toISOString().slice(0, 7);
   const since = new Date(Date.now() - 30 * 864e5).toISOString();
   const { data: paid } = await admin.from('orders')
-    .select('id').eq('buyer_id', user.id).eq('status', 'paid')
-    .in('kind', ['creator', 'pro', 'cmpro']).gte('created_at', since).limit(1);
-  const limit = (paid && paid.length) ? PAID_LIMIT() : FREE_LIMIT();
+    .select('kind').eq('buyer_id', user.id).eq('status', 'paid')
+    .in('kind', ['creator', 'pro', 'cmpro']).gte('created_at', since);
+  const kinds = (paid || []).map((o: { kind: string }) => String(o.kind || ''));
+  const isPro = kinds.some((k) => k === 'pro' || k === 'cmpro');
+  const limit = isPro ? PRO_LIMIT() : (kinds.length ? CREATOR_LIMIT() : FREE_LIMIT());
 
   const { data: n, error: qErr } = await admin.rpc('ai_quota_take', {
     p_user: user.id, p_month: month, p_limit: limit,
