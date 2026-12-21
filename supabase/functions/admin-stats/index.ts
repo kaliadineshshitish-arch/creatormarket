@@ -37,7 +37,7 @@ Deno.serve(async (req) => {
 
   const month = new Date().toISOString().slice(0, 7);
 
-  const [{ count: totalUsers }, { count: creators }, { data: sources }, { data: tools }, { data: quota }, { data: recent }] = await Promise.all([
+  const [{ count: totalUsers }, { count: creators }, { data: sources }, { data: tools }, { data: quota }, { data: recent }, { data: installs }] = await Promise.all([
     admin.from('profiles').select('id', { count: 'exact', head: true }),
     admin.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'creator'),
     admin.from('profiles').select('signup_source'),
@@ -45,6 +45,7 @@ Deno.serve(async (req) => {
     admin.from('ai_quota').select('used').eq('month', month),
     admin.from('profiles').select('id, full_name, role, signup_source, created_at, last_seen')
       .order('created_at', { ascending: false }).limit(20),
+    admin.from('app_installs').select('app, installs'),
   ]);
 
   const sourceCounts: Record<string, number> = {};
@@ -62,7 +63,10 @@ Deno.serve(async (req) => {
 
   return json({
     month,
-    totals: { users: totalUsers || 0, creators: creators || 0, aiRepliesThisMonth: aiUsed },
+    totals: {
+      users: totalUsers || 0, creators: creators || 0, aiRepliesThisMonth: aiUsed,
+      installs: (installs || []).reduce((a: number, r: { installs: number }) => a + Number(r.installs || 0), 0),
+    },
     signupSources: Object.entries(sourceCounts).sort((a, b) => b[1] - a[1]).map(([source, count]) => ({ source, count })),
     toolUsage: Object.entries(toolCounts).sort((a, b) => b[1] - a[1]).map(([tool, uses]) => ({ tool, uses })),
     recent: (recent || []).map((r: Record<string, unknown>) => ({
