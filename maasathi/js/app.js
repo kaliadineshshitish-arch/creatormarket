@@ -605,6 +605,19 @@ function bindStaticEvents() {
     });
     window.addEventListener('appinstalled', () => {
       localStorage.setItem('maasathi_install_dismissed', '1'); hideBanner();
+      // One anonymous tick so the owner can tell an install from a visit.
+      // No id, no device, no location — just a number going up.
+      try {
+        fetch('https://eqwmsjsqrhgyfpyssfop.supabase.co/rest/v1/rpc/app_install_bump', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            apikey: 'sb_publishable_wYc_3ArDw5ghAcgYYxX_DA_LsrI4CsE',
+            Authorization: 'Bearer sb_publishable_wYc_3ArDw5ghAcgYYxX_DA_LsrI4CsE'
+          },
+          body: JSON.stringify({ p_app: 'maasathi' })
+        }).catch(() => {});
+      } catch (e) {}
     });
     $('#installYes').addEventListener('click', async () => {
       const ev = window.__deferredInstall;
