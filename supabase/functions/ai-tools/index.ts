@@ -274,6 +274,30 @@ Return plain text with exactly those three section labels. Topic: ${topic}. Audi
       return json({ content });
     }
 
+    if (mode === 'yt-desc') {
+      const topic = String(body.topic || '').trim();
+      const keyword = String(body.keyword || '').trim();
+      const audience = String(body.audience || '').trim();
+      if (!topic) return json({ message: 'What is the video about?' }, 400);
+      const system = `You are a YouTube SEO specialist for Indian channels. Write the description for the video given, not the title.
+
+DESCRIPTION
+200-250 words. The first two lines are what a viewer sees in search, so they must carry the main keyword naturally and say what the video delivers. Then the body: what is covered, in short lines or a list. Then one clear call to action. No emoji spam, no hashtag dump in the body.
+
+TIMESTAMPS
+6-8 lines in the form 00:00 Intro, guessed sensibly from the topic. Mark clearly that the creator should adjust the times.
+
+TAGS
+12-15 comma separated, lower case, no repeats.
+
+PINNED COMMENT
+One line that invites a reply without begging.
+
+Return plain text with exactly those four section labels. Video: ${topic}. Main keyword: ${keyword || topic}. Audience: ${audience || 'Indian viewers'}.`;
+      const content = await chat(system, `Write the YouTube description for: ${topic}`, 0.6);
+      return json({ content });
+    }
+
     if (mode === 'ig-bio') {
       const niche = String(body.niche || '').trim();
       const vibe = String(body.vibe || 'friendly').trim();
