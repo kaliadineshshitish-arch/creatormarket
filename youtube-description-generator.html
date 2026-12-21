@@ -94,6 +94,11 @@ header .nav .btn:last-child{padding:7px 13px}
   color:var(--accent,#818cf8);box-shadow:0 10px 30px -14px var(--accent,#818cf8)}
 .heroIcon svg{width:28px;height:28px;display:block}
 @media(max-width:520px){.heroIcon{width:50px;height:50px;border-radius:14px;margin:18px auto 12px}.heroIcon svg{width:24px;height:24px}}
+
+.field-label{display:block;font-size:.82rem;font-weight:600;color:var(--muted,#9aa0b4);margin-bottom:.35rem}
+.input{width:100%;padding:.7rem .85rem;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:inherit;font:inherit}
+.input:focus{outline:2px solid var(--grad,#7c3aed);outline-offset:1px}
+.muted{color:var(--muted,#9aa0b4)}
 </style>
 <!-- Google Analytics 4 (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GYPZCFTVJ8"></script>
@@ -126,7 +131,67 @@ header .nav .btn:last-child{padding:7px 13px}
   <div class="heroIcon" style="--accent:#f87171"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x='2' y='5' width='20' height='14' rx='4'/><path d='M7 9h10M7 12h10M7 15h6'/></svg></div>
 <h1>Free YouTube <span class="grad">Description</span> Generator</h1>
   <p class="lead">Video ka topic daalo — 200-250 word description, timestamps, tags aur pinned comment milenge. Keyword pehli line me.</p>
-  <p style="margin:1.5rem 0"><a class="btn btn-primary" href="/#free-tools">Write my description →</a></p>
+  <div id="ydForm" class="card" style="margin:1.5rem 0;padding:1.2rem">
+    <label class="field-label" for="ydTopic">Video ka topic</label>
+    <input id="ydTopic" class="input" placeholder="e.g. fresher resume kaise banaye 2027 me" />
+    <label class="field-label" for="ydKeyword" style="margin-top:.7rem">Main keyword (optional)</label>
+    <input id="ydKeyword" class="input" placeholder="e.g. fresher resume" />
+    <label class="field-label" for="ydAudience" style="margin-top:.7rem">Audience (optional)</label>
+    <input id="ydAudience" class="input" placeholder="e.g. 12th pass, North India" />
+    <div style="margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+      <button id="ydGo" class="btn btn-primary">Write my description →</button>
+      <span class="muted" id="ydMsg" style="font-size:.85rem"></span>
+    </div>
+    <div id="ydOut" style="display:none;margin-top:1rem">
+      <pre id="ydText" style="white-space:pre-wrap;word-break:break-word;background:#0f1020;color:#e9e9f5;padding:1rem;border-radius:12px;font-size:.9rem;line-height:1.55;max-height:460px;overflow:auto"></pre>
+      <button id="ydCopy" class="btn" style="margin-top:.6rem">Copy</button>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+  (function () {
+    var SB_URL = 'https://eqwmsjsqrhgyfpyssfop.supabase.co';
+    var SB_KEY = 'sb_publishable_wYc_3ArDw5ghAcgYYxX_DA_LsrI4CsE';
+    var sb = supabase.createClient(SB_URL, SB_KEY);
+    var msg = document.getElementById('ydMsg');
+    document.getElementById('ydGo').addEventListener('click', async function () {
+      var topic = document.getElementById('ydTopic').value.trim();
+      if (!topic) { msg.textContent = 'Pehle topic likho.'; return; }
+      var sess = (await sb.auth.getSession()).data.session;
+      if (!sess) {
+        msg.innerHTML = 'Log in karke chalta hai — <a href="/#free-tools">yahan log in karo</a>.';
+        return;
+      }
+      msg.textContent = 'Likh raha hoon…';
+      this.disabled = true;
+      try {
+        var res = await fetch(SB_URL + '/functions/v1/ai-tools', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + sess.access_token },
+          body: JSON.stringify({
+            mode: 'yt-desc', topic: topic,
+            keyword: document.getElementById('ydKeyword').value.trim(),
+            audience: document.getElementById('ydAudience').value.trim()
+          })
+        });
+        var d = await res.json().catch(function () { return {}; });
+        if (!res.ok) { msg.textContent = d.message || 'Kuch galat ho gaya.'; return; }
+        document.getElementById('ydText').textContent = d.content || '';
+        document.getElementById('ydOut').style.display = 'block';
+        msg.textContent = d.limit ? (d.used + ' / ' + d.limit + ' replies is mahine') : '';
+      } catch (e) {
+        msg.textContent = 'Network error — dobara try karo.';
+      } finally {
+        this.disabled = false;
+      }
+    });
+    document.getElementById('ydCopy').addEventListener('click', function () {
+      navigator.clipboard.writeText(document.getElementById('ydText').textContent);
+      this.textContent = 'Copied';
+    });
+  })();
+  </script>
+
 
   <h2>The first two lines are your second title</h2>
 <p>YouTube search me description ki sirf pehli do lines dikhti hain — uske baad "...more" aa jata hai. Matlab aapke paas title ke baad ek aur chance hai, aur zyadatar log usse barbaad kar dete hain.</p>
