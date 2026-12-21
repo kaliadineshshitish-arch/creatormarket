@@ -3,6 +3,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.creatormarket.co.in"
+        }
+      ],
+      "destination": "https://creatormarket.co.in/$1",
+      "permanent": true
+    },
+    {
       "source": "/creatormarket",
       "destination": "/",
       "permanent": true
