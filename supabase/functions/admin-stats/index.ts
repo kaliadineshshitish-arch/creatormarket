@@ -32,8 +32,15 @@ Deno.serve(async (req) => {
   const user = who && who.user;
   if (whoErr || !user) return json({ message: 'Session expired.' }, 401);
 
-  const { data: profile } = await admin.from('profiles').select('role').eq('id', user.id).maybeSingle();
-  if (!profile || profile.role !== 'admin') return json({ message: 'Admins only.' }, 403);
+  // Owner check. The profile row is the normal path; the email list is the
+  // fallback so the owner is never locked out if that row is missing or its
+  // role is stale.
+  const OWNERS = ['kaliadineshshitish@gmail.com'];
+  const { data: profile, error: profErr } = await admin.from('profiles').select('role').eq('id', user.id).maybeSingle();
+  const byProfile = !!profile && profile.role === 'admin';
+  const byEmail = OWNERS.includes(String(user.email || '').toLowerCase());
+  if (!byProfile && !byEmail) return json({ message: 'Admins only.' }, 403);
+  if (profErr) console.error('profile read failed', profErr.message);
 
   const month = new Date().toISOString().slice(0, 7);
 
