@@ -1295,6 +1295,10 @@ function setAuthMsg(msg, kind) {
   el.style.color = kind === 'error' ? '#ff8585' : kind === 'ok' ? '#34d399' : 'var(--muted)';
   try { el.scrollIntoView({ block: 'center' }); } catch (e) {}
 }
+function countLogin() {
+  // Owner-only number: how many times this account has signed in.
+  try { supabaseClient.rpc('login_bump'); } catch (_) {}
+}
 async function signInUser() {
   setAuthMsg('Logging in…', '');
   if (!isSupabaseConnected) { setAuthMsg('Supabase is not connected — internet check karo / page refresh karo.', 'error'); return; }
@@ -1304,6 +1308,7 @@ async function signInUser() {
   const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
   if (error) { const fm = friendlyAuthError(error); setAuthMsg(fm, 'error'); toast(fm); return; }
   currentUser = data.user; updateAuthButton(); closeModal('authModal');
+  countLogin();
   await loadProductsFromSupabase(); setAuthMsg('✅ Logged in.', 'ok'); toast('✅ Login successful.');
 }
 async function continueAuth() {
@@ -1317,6 +1322,7 @@ async function continueAuth() {
   const { data: d1, error: e1 } = await supabaseClient.auth.signInWithPassword({ email, password });
   if (!e1 && d1 && d1.session) {
     currentUser = d1.user; updateAuthButton(); closeModal('authModal');
+    countLogin();
     setAuthMsg('✅ Logged in.', 'ok'); toast('✅ Logged in.');
     try { await loadProductsFromSupabase(); } catch (_) {}
     return;

@@ -33,7 +33,7 @@ th{color:#93a4c4;font-weight:600;font-size:12px;text-transform:uppercase;letter-
 
   <section id="dash" class="hide">
     <div class="card"><div class="muted">Accounts</div><div class="big" id="users">—</div>
-      <div class="muted" style="margin-top:6px">Creators: <b id="creators">—</b> · AI replies this month: <b id="aiUsed">—</b> (<span id="month"></span>) · App installs: <b id="installs">—</b></div></div>
+      <div class="muted" style="margin-top:6px">Creators: <b id="creators">—</b> · AI replies this month: <b id="aiUsed">—</b> (<span id="month"></span>) · App installs: <b id="installs">—</b> · Logins: <b id="logins">—</b></div></div>
 
     <div class="card"><div class="muted" style="margin-bottom:8px">Signups by source</div>
       <table><thead><tr><th>Source</th><th>Signups</th></tr></thead><tbody id="sources"></tbody></table></div>
@@ -76,6 +76,7 @@ async function load() {
   $('creators').textContent = d.totals.creators;
   $('aiUsed').textContent = d.totals.aiRepliesThisMonth;
   $('installs').textContent = d.totals.installs;
+  $('logins').textContent = d.totals.logins;
   $('month').textContent = d.month;
   $('sources').innerHTML = d.signupSources.length
     ? d.signupSources.map((r) => `<tr><td>${esc(r.source)}</td><td>${r.count}</td></tr>`).join('')
