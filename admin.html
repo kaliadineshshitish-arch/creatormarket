@@ -60,14 +60,13 @@ const day = (v) => (v ? new Date(v).toLocaleDateString('en-IN', { day: '2-digit'
 async function load() {
   const { data: { session } } = await sb.auth.getSession();
   if (!session) { $('loginBox').classList.remove('hide'); $('dash').classList.add('hide'); return; }
-  const res = await fetch(SUPABASE_URL + '/functions/v1/admin-stats', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY, Authorization: 'Bearer ' + session.access_token },
-  });
-  const d = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    $('msg').textContent = d.message || 'Could not load.';
-    if (res.status === 403) { $('msg').textContent = 'Yeh account admin nahi hai.'; await sb.auth.signOut(); }
+  // The numbers come from admin_stats(), a security-definer function that
+  // refuses anyone whose profile role is not admin.
+  const { data: d, error: err } = await sb.rpc('admin_stats');
+  if (err || !d) {
+    const denied = /admins only|permission denied/i.test(String(err && err.message || ''));
+    $('msg').textContent = denied ? 'Yeh account admin nahi hai.' : 'Could not load.';
+    if (denied) { await sb.auth.signOut(); }
     $('loginBox').classList.remove('hide'); $('dash').classList.add('hide');
     return;
   }
