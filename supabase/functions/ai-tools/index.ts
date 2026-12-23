@@ -71,6 +71,7 @@ async function chat(system: string, user: string, temperature: number): Promise<
 }
 
 
+const IP_DAY_LIMIT = () => Number(env('IP_DAY_LIMIT') || 15);
 const FREE_LIMIT = () => Number(env('AI_FREE_LIMIT') || 10);
 const CREATOR_LIMIT = () => Number(env('AI_CREATOR_LIMIT') || 300);
 const PRO_LIMIT = () => Number(env('AI_PRO_LIMIT') || 1000);
@@ -78,6 +79,16 @@ const PRO_LIMIT = () => Number(env('AI_PRO_LIMIT') || 1000);
 // Every AI call costs one credit, counted on the server so clearing the browser
 // cannot reset it. Logged out means no call at all. A paid pass bought in the
 // last 30 days raises the monthly ceiling.
+// Salted hash of the caller's address. Nothing else about the request is kept.
+async function ipHash(req: Request): Promise<string> {
+  const fwd = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim();
+  const ip = fwd || req.headers.get('cf-connecting-ip') || req.headers.get('x-real-ip') || '';
+  if (!ip) return '';
+  const salt = env('IP_SALT') || 'creatormarket-ip-v1';
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + '|' + ip));
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 async function takeQuota(req: Request): Promise<{ used?: number; limit?: number; user?: string; month?: string; error?: Response }> {
   const url = env('SUPABASE_URL');
   const service = env('SUPABASE_SERVICE_ROLE_KEY');
@@ -115,6 +126,25 @@ async function takeQuota(req: Request): Promise<{ used?: number; limit?: number;
       }, 403),
     };
   }
+  // Paid accounts skip the per-network cap; the free tier does not.
+  if (!isPro && !kinds.length) {
+    const hash = await ipHash(req);
+    if (hash) {
+      const { data: ipn } = await admin.rpc('ip_quota_take', { p_hash: hash, p_limit: IP_DAY_LIMIT() });
+      const taken = Number(ipn);
+      if (taken < 0) {
+        await admin.rpc('ai_quota_refund', { p_user: user.id, p_month: month });
+        return {
+          error: json({
+            code: 'ip_limit',
+            message: 'Is network se aaj bahut zyada AI uses ho gaye. Kal try karo, ya pass le lo.',
+            limit: IP_DAY_LIMIT(), upgrade: '/pricing',
+          }, 429),
+        };
+      }
+    }
+  }
+
   return { used, limit, user: user.id, month };
 }
 
