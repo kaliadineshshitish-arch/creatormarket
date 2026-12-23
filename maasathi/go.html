@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Maasathi khol rahe hain…</title>
+<link rel="icon" href="/icon-128.png">
+<style>
+  :root{--violet:#6d28d9;--violet-d:#4c1d95;--ink:#1e1b2e;--muted:#6b6880}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+       font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+       background:linear-gradient(160deg,#f5f0ff 0%,#ede4ff 55%,#f9f5ff 100%);color:var(--ink);padding:20px}
+  .card{width:100%;max-width:420px;background:#fff;border-radius:20px;padding:26px 22px;
+        box-shadow:0 18px 50px rgba(76,29,149,.16);text-align:center}
+  .logo{width:64px;height:64px;border-radius:16px;margin:0 auto 14px;display:block}
+  h1{font-size:1.22rem;margin:0 0 8px;line-height:1.35}
+  p{color:var(--muted);font-size:.95rem;line-height:1.55;margin:0 0 16px}
+  .btn{display:block;width:100%;padding:15px 18px;border:0;border-radius:12px;
+       background:var(--violet);color:#fff;font-size:1.02rem;font-weight:700;
+       text-decoration:none;cursor:pointer;margin-bottom:10px}
+  .btn:active{background:var(--violet-d)}
+  .btn.ghost{background:#f3ecff;color:var(--violet)}
+  ol{text-align:left;color:var(--muted);font-size:.92rem;line-height:1.7;margin:0 0 16px;padding-left:20px}
+  ol b{color:var(--ink)}
+  .hide{display:none}
+  .hint{font-size:.82rem;color:#8b879e;margin-top:6px}
+</style>
+</head>
+<body>
+<main class="card">
+  <img class="logo" src="/maasathi/icons/icon-192.png" alt="Maasathi">
+  <h1 id="title">Maasathi khol rahe hain…</h1>
+  <p id="lead">Ek second.</p>
+
+  <div id="auto" class="hide">
+    <a class="btn" href="/maasathi">Maasathi kholo</a>
+  </div>
+
+  <div id="inapp" class="hide">
+    <p><b>Facebook ke andar wala browser app install nahi kar sakta.</b><br>Chrome me kholna zaroori hai — ek tap:</p>
+    <a class="btn" id="chromeBtn" href="#">Chrome me kholo</a>
+    <a class="btn ghost" id="copyBtn" href="#">Link copy karo</a>
+    <p class="hint" id="copyMsg"></p>
+    <ol>
+      <li>Upar wala button dabao</li>
+      <li>Chrome khulega — phir <b>Install</b> dabao</li>
+      <li>Na khule to: <b>⋮</b> → <b>Open in browser</b></li>
+    </ol>
+  </div>
+</main>
+
+<script>
+(function () {
+  var TARGET = '/maasathi';
+  var ua = navigator.userAgent || '';
+  var inApp = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|Twitter|Snapchat|Pinterest/i.test(ua);
+
+  var title = document.getElementById('title');
+  var lead  = document.getElementById('lead');
+  var auto  = document.getElementById('auto');
+  var inapp = document.getElementById('inapp');
+
+  function absolute(path) {
+    return location.origin + path;
+  }
+
+  if (!inApp) {
+    // A normal browser: hand over to the app page straight away.
+    location.replace(TARGET);
+    auto.classList.remove('hide');
+    lead.textContent = 'Agar page nahi khula to neeche dabao.';
+    return;
+  }
+
+  // Inside Facebook or Instagram's own browser: install prompts never fire here,
+  // so push the visitor out to Chrome where they do.
+  title.textContent = 'Chrome me kholo';
+  lead.textContent = 'App install karne ke liye Chrome zaroori hai.';
+  inapp.classList.remove('hide');
+
+  var full = absolute(TARGET);
+  var isAndroid = /Android/i.test(ua);
+
+  document.getElementById('chromeBtn').addEventListener('click', function (e) {
+    e.preventDefault();
+    if (isAndroid) {
+      // Opens the same URL in Chrome specifically; falls back to any browser.
+      var intent = 'intent://' + location.host + TARGET +
+        '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' +
+        encodeURIComponent(full) + ';end';
+      location.href = intent;
+      setTimeout(function () { location.href = full; }, 900);
+    } else {
+      // iOS: no way to force a browser, so copy the link for Safari.
+      location.href = full;
+    }
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function (e) {
+    e.preventDefault();
+    var msg = document.getElementById('copyMsg');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(full).then(function () {
+        msg.textContent = 'Copy ho gaya — Chrome me paste karo.';
+      }, function () {
+        msg.textContent = full;
+      });
+    } else {
+      msg.textContent = full;
+    }
+  });
+})();
+</script>
+</body>
+</html>
