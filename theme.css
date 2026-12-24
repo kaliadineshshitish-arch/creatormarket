@@ -1,0 +1,36 @@
+/* CreatorMarket — design system v2 (Deep Ink + Emerald)
+   One token sheet for the whole domain. Loaded after each page's own <style>
+   so it wins on equal specificity without touching any layout rule. */
+
+:root{
+  /* surfaces */
+  --bg:#0b0e13; --bg2:#10151d; --card:#131922; --card-hover:#18202b; --panel:#0e131a;
+  --border:#1f2a37; --line:#1a2430; --border-glow:#10b98155;
+
+  /* ink */
+  --text:#e9edf2; --muted:#93a0b0; --faint:#6b7889;
+
+  /* brand */
+  --brand1:#10b981; --brand2:#34d399; --brand3:#f0b429;
+  --grad:linear-gradient(120deg,#10b981,#34d399 55%,#f0b429);
+  --grad-soft:linear-gradient(120deg,#10b98133,#34d39933 55%,#f0b42933);
+
+  /* semantic */
+  --good:#10b981; --good-soft:#10b9811f;
+  --warn:#f0b429; --warn-soft:#f0b4291f;
+  --green:#10b981; --green2:#34d399; --blue:#38bdf8; --amber:#f0b429; --red:#f87171;
+  --accent:#34d399; --accent-soft:#34d39922;
+
+  /* shape */
+  --radius:14px; --radius-lg:20px;
+  --shadow:0 18px 50px -18px rgba(0,0,0,.72);
+  --transition:all .2s ease-in-out;
+}
+
+/* the page body gradient is hard-coded in a few places — keep it in palette */
+body{
+  background:
+    radial-gradient(900px 520px at 50% -12%,#12261f 0%,#0c1118 46%,var(--bg) 78%) !important;
+}
+
+::selection{background:#10b98140;color:#eafff5}

@@ -1,9 +1,9 @@
 /* Maasathi — privacy-first pregnancy tracker. Self-contained CSS. */
 :root{
-  --bg:#faf7fd; --card:#ffffff; --ink:#1e1b2e; --muted:#6b6880;
-  --primary:#7c3aed; --primary-ink:#ffffff; --accent:#ec4899;
-  --line:#ece7f6; --danger:#dc2626; --ok:#16a34a;
-  --radius:18px; --shadow:0 6px 24px rgba(76,29,149,.08);
+  --bg:#f6f8f6; --card:#ffffff; --ink:#14201c; --muted:#5f6b66;
+  --primary:#0f766e; --primary-ink:#ffffff; --accent:#b45309;
+  --line:#e3e8e4; --danger:#b91c1c; --ok:#0f766e;
+  --radius:18px; --shadow:0 6px 24px rgba(15,118,110,.10);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
