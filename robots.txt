@@ -2,6 +2,8 @@
 
 User-agent: *
 Allow: /
+Disallow: /functions/
+Disallow: /admin
 
 User-agent: GPTBot
 Allow: /
