@@ -86,6 +86,26 @@
       "source": "/tools",
       "destination": "/#free-tools",
       "permanent": true
+    },
+    {
+      "source": "/maasathi/index.html",
+      "destination": "/maasathi",
+      "permanent": true
+    },
+    {
+      "source": "/maasathi/index",
+      "destination": "/maasathi",
+      "permanent": true
+    },
+    {
+      "source": "/careershield/index.html",
+      "destination": "/careershield",
+      "permanent": true
+    },
+    {
+      "source": "/careershield/index",
+      "destination": "/careershield",
+      "permanent": true
     }
   ]
 }
