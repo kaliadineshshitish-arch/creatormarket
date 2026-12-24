@@ -237,11 +237,16 @@ function enterApp() {
 }
 
 /* --------------------------- navigation ---------------------------- */
+let _prevView = null;
 function showView(name) {
+  const cur = document.querySelector('.view:not(.hidden)');
+  if (cur && cur.id && cur.id !== 'view-' + name) _prevView = cur.id.replace('view-', '');
   $$('.view').forEach((v) => v.classList.add('hidden'));
   const v = $('#view-' + name);
   if (v) v.classList.remove('hidden');
   $$('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.nav === name));
+  const back = $('#backBtn');
+  if (back) back.style.display = (name !== 'home' && _prevView) ? '' : 'none';
   window.scrollTo(0, 0);
 }
 
@@ -941,3 +946,10 @@ function wirePayButtons() {
 /* go */
 boot();
 wirePayButtons();
+
+/* Back: return to the view the user came from (or home). */
+document.addEventListener('click', function (e) {
+  const b = e.target.closest && e.target.closest('#backBtn');
+  if (!b) return;
+  showView(_prevView || 'home');
+});
