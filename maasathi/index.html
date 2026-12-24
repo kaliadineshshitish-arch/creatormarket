@@ -35,19 +35,22 @@
 <div id="consentScreen" class="overlay">
   <div class="consent-card">
     <div class="brand">Maasathi</div>
-    <h1>Pregnancy tracker in Hindi — free, no account</h1>
-    <p class="muted"><b>Aapka data aapke phone mein.</b> Shuru karne se pehle ek chhoti si baat (DPDP Act 2023 ke tahat aapki sehmati zaroori hai):</p>
-    <ul class="consent-list">
-      <li><b>Aapka data kahan jaata hai?</b> Kahin nahi. Sab kuch aapke phone mein hi save hota hai.</li>
-      <li><b>Hum kya collect karte hain?</b> Sirf wahi jo aap khud bharti hain — due date, symptoms, weight. Bas.</li>
-      <li><b>Kya hum share karte hain?</b> Kuch nahi. Koi ad, koi tracker, koi third-party nahi.</li>
-      <li><b>Server kab lagta hai?</b> Sirf payment ke waqt — Razorpay ko order banane ke liye, aur license key check ke liye. Usme aapki pregnancy ki koi jaankari nahi jaati. <a href="privacy.html" target="_blank" rel="noopener">Detail</a></li>
-      <li><b>Aapke adhikaar:</b> Kabhi bhi apna data export ya poora delete kar sakti hain (Settings mein).</li>
-      <li><b>Umar:</b> Yeh app 18 saal se upar ki mahilaon ke liye hai.</li>
-    </ul>
+    <h1>Pregnancy tracker — free, no account</h1>
+    <p class="muted"><b>Aapka data aapke phone mein hi rehta hai.</b> Kahin bheja nahi jaata, koi ad ya tracker nahi.</p>
+    <details class="consent-more" style="margin:.6rem 0 .9rem">
+      <summary style="cursor:pointer;font-weight:600">Detail dekho (DPDP Act 2023)</summary>
+      <ul class="consent-list" style="margin-top:.6rem">
+        <li><b>Aapka data kahan jaata hai?</b> Kahin nahi. Sab kuch aapke phone mein hi save hota hai.</li>
+        <li><b>Hum kya collect karte hain?</b> Sirf wahi jo aap khud bharti hain — due date, symptoms, weight. Bas.</li>
+        <li><b>Kya hum share karte hain?</b> Kuch nahi. Koi ad, koi tracker, koi third-party nahi.</li>
+        <li><b>Server kab lagta hai?</b> Sirf payment ke waqt — Razorpay ko order banane ke liye, aur license key check ke liye. Usme aapki pregnancy ki koi jaankari nahi jaati.</li>
+        <li><b>Aapke adhikaar:</b> Kabhi bhi apna data export ya poora delete kar sakti hain (Settings mein).</li>
+        <li><b>Umar:</b> Yeh app 18 saal se upar ki mahilaon ke liye hai.</li>
+      </ul>
+    </details>
     <label class="check-row">
       <input type="checkbox" id="consentCheck" />
-      <span>Main ne upar ki jaankari padh li aur sehmat hoon.</span>
+      <span>Main sehmat hoon — mera data mere phone me hi rahega.</span>
     </label>
     <button id="consentBtn" class="btn btn-primary" disabled>Aage badhein</button>
     <p class="tiny muted">Yeh app medical advice nahi deti. Apne doctor se salah lein.
