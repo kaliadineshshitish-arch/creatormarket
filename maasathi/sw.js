@@ -1,6 +1,6 @@
 /* Maasathi service worker — offline-first, cache only own files.
  * No external requests. Privacy: nothing leaves the device. */
-const CACHE = 'maasathi-v41';
+const CACHE = 'maasathi-v42';
 const ASSETS = [
   './', './index.html', './privacy.html',
   './css/styles.css', './js/content.js', './js/i18n.js', './js/app.js',
