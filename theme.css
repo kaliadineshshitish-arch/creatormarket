@@ -109,3 +109,43 @@ p{line-height:1.6}
 .toolCard:hover{border-color:#10b981; transform:translateY(-2px)}
 .toolCard img{width:100%; height:auto; border-radius:10px; display:block}
 .toolCard span{font-size:.875rem; font-weight:600; padding:0 4px 4px}
+
+/* ── colour tokens (same names as the design system) ─────────────────── */
+:root{
+  /* text */
+  --color-text-primary:#e9edf2;
+  --color-text-secondary:#93a0b0;
+  --color-text-accent:#34d399;
+  --color-text-info:#38bdf8;
+  --color-text-success:#10b981;
+  --color-text-warning:#f0b429;
+  --color-text-error:#f87171;
+
+  /* surfaces */
+  --color-background-body:#0b0e13;
+  --color-background-surface:#10151d;
+  --color-background-card:#131922;
+  --color-background-muted:#0e131a;
+
+  /* borders */
+  --color-border:#1f2a37;
+  --color-border-emphasized:#2a3646;
+  --color-border-control:#334155;
+  --border-width:1px;
+
+  /* accent + status fills */
+  --color-accent:#10b981;
+  --color-on-accent:#04140d;
+  --color-info:#38bdf8;      --color-on-info:#04121c;
+  --color-success:#10b981;   --color-on-success:#04140d;
+  --color-warning:#f0b429;   --color-on-warning:#1c1200;
+  --color-error:#f87171;     --color-on-error:#1c0606;
+
+  /* shape */
+  --radius-container:16px;
+  --radius-control:12px;
+  --radius-pill:999px;
+  --shadow-low:0 1px 2px rgba(0,0,0,.35);
+  --shadow-med:0 8px 24px -10px rgba(0,0,0,.6);
+  --shadow-high:0 18px 50px -18px rgba(0,0,0,.72);
+}
