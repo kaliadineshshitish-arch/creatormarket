@@ -94,3 +94,18 @@ p{line-height:1.6}
   border:1px solid transparent;
 }
 .jumpbar a:hover{color:var(--text);border-color:var(--border);background:var(--card)}
+
+/* ── tool cards with a preview ────────────────────────────────────────── */
+.toolGrid{
+  display:grid; gap:14px; margin-top:18px;
+  grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+}
+.toolCard{
+  display:flex; flex-direction:column; gap:10px;
+  padding:10px; border-radius:14px; border:1px solid var(--border);
+  background:var(--card); text-decoration:none; color:var(--text);
+  transition:var(--transition);
+}
+.toolCard:hover{border-color:#10b981; transform:translateY(-2px)}
+.toolCard img{width:100%; height:auto; border-radius:10px; display:block}
+.toolCard span{font-size:.875rem; font-weight:600; padding:0 4px 4px}
