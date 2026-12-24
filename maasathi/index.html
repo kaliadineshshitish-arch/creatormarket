@@ -36,6 +36,13 @@
   <div class="consent-card">
     <div class="brand">Maasathi</div>
     <h1>Pregnancy tracker — free, no account</h1>
+    <div id="installCard2" style="display:flex;gap:.7rem;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;border-radius:14px;padding:.8rem .9rem;margin:.7rem 0">
+      <div style="min-width:140px;text-align:left">
+        <b style="font-size:.92rem">Phone me install karo</b>
+        <div style="font-size:.76rem;opacity:.9;margin-top:.15rem">Home screen par icon — bina internet bhi khulega.</div>
+      </div>
+      <button id="installBtn2" style="background:#fff;color:#6d28d9;border:0;border-radius:10px;padding:.55rem .9rem;font-weight:700;font-size:.9rem">Install</button>
+    </div>
     <p class="muted"><b>Aapka data aapke phone mein hi rehta hai.</b> Kahin bheja nahi jaata, koi ad ya tracker nahi.</p>
     <details class="consent-more" style="margin:.6rem 0 .9rem">
       <summary style="cursor:pointer;font-weight:600">Detail dekho (DPDP Act 2023)</summary>
@@ -458,6 +465,9 @@
       }).catch(function () {});
     } catch (e) {}
   }
+
+  var btn2 = document.getElementById('installBtn2');
+  if (btn2) btn2.addEventListener('click', function () { btn.click(); });
 
   btn.addEventListener('click', function () {
     bumpClick();
