@@ -505,6 +505,15 @@ img { -webkit-backface-visibility: hidden; }
   </section>
 
 
+  <nav class="jumpbar wrap" aria-label="Sections">
+    <a href="#toolsFirst">Free tools</a>
+    <a href="#marketplace">Marketplace</a>
+    <a href="#plans">Plans</a>
+    <a href="#whySell">For creators</a>
+    <a href="#reviewsSection">Reviews</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+
   <!-- Free tools — first thing after the hero, because this is what people actually use -->
   <section class="wrap section" id="toolsFirst" style="padding-top:8px">
     <h2 class="section-title">Start with a free tool</h2>
@@ -575,6 +584,57 @@ img { -webkit-backface-visibility: hidden; }
       <p style="color:var(--muted);margin:-6px 0 12px">Most trusted sellers on CreatorMarket — by verified sales.</p>
       <div class="products-grid" id="topCreatorsGrid"></div>
     </section>
+  </section>
+
+  <!-- Plans -->
+  <section class="wrap section" id="plans">
+    <div class="section-head">
+      <h2>Plans</h2>
+      <p>Start free, prove the workflow, then upgrade when you need more AI generations and creator tools. Paid plans are one-time 30-day passes.</p>
+    </div>
+    <div class="pricing">
+      <div class="price-card">
+        <span class="planbadge">FREE</span>
+        <h3>Starter</h3>
+        <div class="amount">₹0</div>
+        <ul>
+          <li>10 AI generations / month</li>
+          <li>YouTube video analysis</li>
+          <li>Thumbnail preview &amp; download</li>
+          <li>Social Content Studio</li>
+          <li>AI Prompt Creator</li>
+        </ul>
+        <a class="btn btn-ghost btn-block" href="#prompt-creator" onclick="setTimeout(()=>document.getElementById('promptGoal')?.focus(),250)">Start Free</a>
+      </div>
+      <div class="price-card featured">
+        <span class="planbadge">CREATOR</span>
+        <h3>Creator Pass</h3>
+        <div class="amount">₹149<small> / 30 days</small></div>
+        <ul>
+          <li>300 AI replies a month</li>
+          <li>Advanced prompt creation</li>
+          <li>Hooks, titles, captions &amp; hashtags</li>
+          <li>Creator workflow tools</li>
+          <li>Priority feature access</li>
+        </ul>
+        <button class="btn btn-primary btn-block" onclick="startPlan('creator')">Pay ₹149 — 30-day pass</button>
+        <p class="note">One-time 30-day pass. Pay by UPI or PayPal. Renew manually when it ends.</p>
+      </div>
+      <div class="price-card">
+        <span class="planbadge">PRO</span>
+        <h3>Pro Pass</h3>
+        <div class="amount">₹299<small> / 30 days</small></div>
+        <ul>
+          <li>1,000 AI replies a month</li>
+          <li>All creator AI tools</li>
+          <li>Premium prompt workflows</li>
+          <li>More automation features</li>
+          <li>Priority support</li>
+        </ul>
+        <button class="btn btn-primary btn-block" onclick="startPlan('pro')">Pay ₹299 — 30-day pass</button>
+        <p class="note">One-time 30-day pass. Pay by UPI or PayPal. Renew manually when it ends.</p>
+      </div>
+    </div>
   </section>
 
   <!-- Creator Tools -->
@@ -903,56 +963,7 @@ img { -webkit-backface-visibility: hidden; }
     </div>
   </section>
 
-  <!-- Plans -->
-  <section class="wrap section" id="plans">
-    <div class="section-head">
-      <h2>Plans</h2>
-      <p>Start free, prove the workflow, then upgrade when you need more AI generations and creator tools. Paid plans are one-time 30-day passes.</p>
-    </div>
-    <div class="pricing">
-      <div class="price-card">
-        <span class="planbadge">FREE</span>
-        <h3>Starter</h3>
-        <div class="amount">₹0</div>
-        <ul>
-          <li>10 AI generations / month</li>
-          <li>YouTube video analysis</li>
-          <li>Thumbnail preview &amp; download</li>
-          <li>Social Content Studio</li>
-          <li>AI Prompt Creator</li>
-        </ul>
-        <a class="btn btn-ghost btn-block" href="#prompt-creator" onclick="setTimeout(()=>document.getElementById('promptGoal')?.focus(),250)">Start Free</a>
-      </div>
-      <div class="price-card featured">
-        <span class="planbadge">CREATOR</span>
-        <h3>Creator Pass</h3>
-        <div class="amount">₹149<small> / 30 days</small></div>
-        <ul>
-          <li>300 AI replies a month</li>
-          <li>Advanced prompt creation</li>
-          <li>Hooks, titles, captions &amp; hashtags</li>
-          <li>Creator workflow tools</li>
-          <li>Priority feature access</li>
-        </ul>
-        <button class="btn btn-primary btn-block" onclick="startPlan('creator')">Pay ₹149 — 30-day pass</button>
-        <p class="note">One-time 30-day pass. Pay by UPI or PayPal. Renew manually when it ends.</p>
-      </div>
-      <div class="price-card">
-        <span class="planbadge">PRO</span>
-        <h3>Pro Pass</h3>
-        <div class="amount">₹299<small> / 30 days</small></div>
-        <ul>
-          <li>1,000 AI replies a month</li>
-          <li>All creator AI tools</li>
-          <li>Premium prompt workflows</li>
-          <li>More automation features</li>
-          <li>Priority support</li>
-        </ul>
-        <button class="btn btn-primary btn-block" onclick="startPlan('pro')">Pay ₹299 — 30-day pass</button>
-        <p class="note">One-time 30-day pass. Pay by UPI or PayPal. Renew manually when it ends.</p>
-      </div>
-    </div>
-  </section>
+
 
   <!-- FAQ -->
   <section class="wrap section" id="explore">
@@ -980,7 +991,7 @@ img { -webkit-backface-visibility: hidden; }
       <details><summary>Do you store my card details?</summary><p>No. Card, UPI and netbanking details are entered on your bank's UPI app or on PayPal's own checkout page. CreatorMarket only ever sees an order ID and payment status.</p></details>
       <details><summary>Is login real?</summary><p>Yes. Accounts use Supabase Auth with email and password. Your password is never stored in this page.</p></details>
       <details><summary>Can CreatorMarket publish to Instagram, Facebook or TikTok?</summary><p>The workspace generates platform-specific content. Direct publishing needs each platform's official API/OAuth setup; CreatorMarket will not fake a connection or ask for your social passwords.</p></details>
-      <details><summary>How many free AI generations do I get?</summary><p>10 free AI generations per calendar month in the Prompt Creator. The browser counter resets monthly; it is a convenience limit, not a security boundary.</p></details>
+      <details><summary>How many free AI generations do I get?</summary><p>10 free AI replies per calendar month on a free account (15 a day from one network). The counter is enforced on the server, and a paid pass raises it to 300 or 1,000.</p></details>
     </div>
   </section>
 </main>
@@ -994,7 +1005,7 @@ img { -webkit-backface-visibility: hidden; }
           <h3 style="margin:0 0 8px;font-size:1.25rem">Maasathi — free pregnancy tracker 💜</h3>
           <p style="margin:0;color:#b9aed0;font-size:.92rem">Privacy-first pregnancy app for Indian mothers. Basic tracker free forever, 11 Indian languages, data stays on the phone.</p>
         </div>
-        <a href="https://maasathi-two.vercel.app" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:14px;background:linear-gradient(120deg,#a855f7,#ec4899);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap">Open Maasathi →</a>
+        <a href="/maasathi" style="display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:14px;background:linear-gradient(120deg,#a855f7,#ec4899);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap">Open Maasathi →</a>
       </div>
     </div>
   </section>
