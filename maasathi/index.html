@@ -475,6 +475,9 @@
 
   btn.addEventListener('click', function () {
     bumpClick();
+    // app.js keeps its own copy of the install event (the banner uses it), so
+    // take whichever one is set — otherwise this button never sees a prompt.
+    if (!deferred && window.__deferredInstall) deferred = window.__deferredInstall;
     if (!deferred) {
       var hint = document.getElementById('installHint');
       if (hint) { hint.style.display = 'block'; }
