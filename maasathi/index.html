@@ -432,13 +432,32 @@
   var btn = document.getElementById('installBtn');
   if (!card || !btn) return;
   if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) return;
+  // Show the card straight away: the prompt event never fires in the Facebook
+  // browser, so waiting for it left the button invisible to most visitors.
+  card.hidden = false;
   var deferred = null;
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferred = e;
     card.hidden = false;
   });
+  function bumpClick() {
+    try {
+      var m = new Date().toISOString().slice(0, 7);
+      fetch('https://eqwmsjsqrhgyfpyssfop.supabase.co/rest/v1/rpc/tool_usage_bump', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: 'sb_publishable_wYc_3ArDw5ghAcgYYxX_DA_LsrI4CsE',
+          Authorization: 'Bearer sb_publishable_wYc_3ArDw5ghAcgYYxX_DA_LsrI4CsE'
+        },
+        body: JSON.stringify({ p_tool: 'maasathi-install-click', p_month: m })
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
   btn.addEventListener('click', function () {
+    bumpClick();
     if (!deferred) {
       alert('Chrome menu (\u22ee) kholo \u2192 "Add to Home screen" dabao.');
       return;
