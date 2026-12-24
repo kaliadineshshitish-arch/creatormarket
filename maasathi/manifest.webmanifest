@@ -1,9 +1,10 @@
 {
+  "id": "/maasathi",
   "name": "Maasathi — Pregnancy Tracker",
   "short_name": "Maasathi",
   "description": "Privacy-first pregnancy tracker. Aapka data aapke phone mein hi rehta hai.",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "/maasathi",
+  "scope": "/maasathi",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#faf7fd",
@@ -38,11 +39,11 @@
   "shortcuts": [
     {
       "name": "Due date set karein",
-      "url": "./index.html#settings"
+      "url": "/maasathi#settings"
     },
     {
       "name": "Kick counter",
-      "url": "./index.html#tools"
+      "url": "/maasathi#tools"
     }
   ]
 }
