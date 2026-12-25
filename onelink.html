@@ -200,15 +200,15 @@
     return false;
   }
 
-  async function renderProBox() {
+  function renderProBox() {
     var box = document.getElementById("proBox");
     if (!box) return;
-    if (isPro()) {
-      box.innerHTML = '<div class="pro" style="margin-top:12px"><b>Pro active ✅</b><p>Watermark hat gaya, custom link aur unlimited pages.</p></div>';
-      return;
-    }
-    var token = await getToken();
-    if (!token) {
+    try {
+      if (isPro()) {
+        box.innerHTML = '<div class="pro" style="margin-top:12px"><b>Pro active ✅</b><p>Watermark hat gaya, custom link aur unlimited pages.</p></div>';
+        return;
+      }
+      // Draw the login box straight away so it can never be left empty.
       box.innerHTML = '<div class="pro" style="margin-top:12px"><b>Pro ₹149</b><p>Login karke unlock karein.</p>' +
         '<div class="field" style="margin-top:8px"><input id="proEmail" type="email" placeholder="Email" autocomplete="email"></div>' +
         '<div class="field"><input id="proPass" type="password" placeholder="Password" autocomplete="current-password"></div>' +
@@ -220,13 +220,19 @@
         if (!e || pw.length < 6) { toast("Email aur 6+ character ka password daalein"); return; }
         signInOrUp(e, pw);
       });
-      return;
+      // If a session already exists, swap in the buy button.
+      getToken().then(function (token) {
+        if (!token) return;
+        getUserEmail().then(function (email) {
+          box.innerHTML = '<div class="pro" style="margin-top:12px"><b>Pro ₹149</b><p>Login: ' + esc(email) + '</p>' +
+            '<button class="btn btn-primary" id="proBuy" type="button" style="width:100%;padding:11px;margin-top:8px">Pro ₹149 — unlock karein</button></div>';
+          var buy = document.getElementById("proBuy");
+          if (buy) buy.addEventListener("click", startPro);
+        });
+      }).catch(function () {});
+    } catch (e) {
+      box.innerHTML = '<div class="pro" style="margin-top:12px"><b>Pro ₹149</b><p>Pro box load nahi hua — page reload karein.</p></div>';
     }
-    var email = await getUserEmail();
-    box.innerHTML = '<div class="pro" style="margin-top:12px"><b>Pro ₹149</b><p>Login: ' + esc(email) + '</p>' +
-      '<button class="btn btn-primary" id="proBuy" type="button" style="width:100%;padding:11px;margin-top:8px">Pro ₹149 — unlock karein</button></div>';
-    var buy = document.getElementById("proBuy");
-    if (buy) buy.addEventListener("click", startPro);
   }
 
   /* ---------- builder ---------- */
