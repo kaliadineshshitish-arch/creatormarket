@@ -7,7 +7,7 @@
 <meta name="description" content="Apna rate card aur contact card ek single page par. Free banao, link share karo, enquiry lo.">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://eqwmsjsqrhgyfpyssfop.supabase.co; base-uri 'none'; form-action 'none'">
 <style>
   :root{
     --ink:#0f1720; --muted:#5b6675; --line:#e3e7ec; --bg:#f4f6f5;
@@ -176,6 +176,27 @@
     toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2200);
   }
 
+  /* ---------- free-tier counter + click tracking ---------- */
+  var API = "https://eqwmsjsqrhgyfpyssfop.supabase.co/functions/v1/onelink-api";
+
+  function api(body) {
+    return fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (r) { return r.json(); });
+  }
+
+  function track(ev) {
+    try {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(API, new Blob([JSON.stringify({ action: "event", event: ev })], { type: "application/json" }));
+      } else {
+        api({ action: "event", event: ev });
+      }
+    } catch (e) {}
+  }
+
   /* ---------- encoding ---------- */
   function encode(obj) {
     var json = JSON.stringify(obj);
@@ -278,10 +299,11 @@
     if (makeOwn) makeOwn.addEventListener("click", function(e){ e.preventDefault(); window.location.hash = ""; renderBuilder(); });
 
     var printBtn = document.getElementById("printBtn");
-    if (printBtn) printBtn.addEventListener("click", function(){ window.print(); });
+    if (printBtn) printBtn.addEventListener("click", function(){ track("pdf_click"); window.print(); });
 
     Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function(btn){
       btn.addEventListener("click", function(){
+        track("upi_copy");
         var v = btn.getAttribute("data-copy");
         if (navigator.clipboard) {
           navigator.clipboard.writeText(v).then(function(){ toast("Copy ho gaya"); });
@@ -349,7 +371,25 @@
     });
 
     document.getElementById("sampleBtn").addEventListener("click", fillSample);
-    document.getElementById("buildBtn").addEventListener("click", build);
+    document.getElementById("buildBtn").addEventListener("click", function () {
+      var btn = this;
+      btn.disabled = true;
+      btn.textContent = "Check kar rahe hain…";
+      api({ action: "take" }).then(function (res) {
+        btn.disabled = false;
+        btn.textContent = "Mera page banayein";
+        if (res && res.allowed) {
+          track("page_built");
+          build();
+        } else {
+          toast("Free limit (3) khatam ho gayi — Pro ₹149 mein unlock karein");
+        }
+      }).catch(function () {
+        btn.disabled = false;
+        btn.textContent = "Mera page banayein";
+        toast("Internet check karein — dobara try karein");
+      });
+    });
   }
 
   function hideShare() {
