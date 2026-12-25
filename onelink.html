@@ -7,7 +7,7 @@
 <meta name="description" content="Apna rate card aur contact card ek single page par. Free banao, link share karo, enquiry lo.">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://eqwmsjsqrhgyfpyssfop.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net https://checkout.razorpay.com; style-src 'unsafe-inline' https://checkout.razorpay.com; img-src https: data:; connect-src https://eqwmsjsqrhgyfpyssfop.supabase.co https://api.razorpay.com https://lumberjack.razorpay.com; frame-src https://checkout.razorpay.com https://api.razorpay.com; base-uri 'none'; form-action 'none'">
 <style>
   :root{
     --ink:#0f1720; --muted:#5b6675; --line:#e3e7ec; --bg:#f4f6f5;
@@ -101,6 +101,134 @@
     return out ? '<div class="socials">' + out + '</div>' : "";
   }
 
+  /* ---------- OneLink Pro (Rs 149, Razorpay) ---------- */
+  var SB_URL = "https://eqwmsjsqrhgyfpyssfop.supabase.co";
+  var SB_KEY = "sb_publishable_wYc_3ArDw5ghAcgYYxX_DA_LsrI4CsE";
+  var sb = null;
+
+  function sbClient() {
+    if (!sb && window.supabase) sb = window.supabase.createClient(SB_URL, SB_KEY);
+    return sb;
+  }
+
+  function isPro() {
+    try {
+      var p = JSON.parse(localStorage.getItem("onelinkPro") || "null");
+      return !!(p && p.until > Date.now());
+    } catch (e) { return false; }
+  }
+
+  async function getToken() {
+    var c = sbClient();
+    if (!c) return null;
+    var s = await c.auth.getSession();
+    return (s && s.data && s.data.session && s.data.session.access_token) || null;
+  }
+
+  async function getUserEmail() {
+    var c = sbClient();
+    if (!c) return "";
+    var r = await c.auth.getUser();
+    return (r && r.data && r.data.user && r.data.user.email) || "";
+  }
+
+  async function signInOrUp(email, password) {
+    var c = sbClient();
+    if (!c) { toast("Login load nahi hua — page reload karein"); return; }
+    var r = await c.auth.signInWithPassword({ email: email, password: password });
+    if (r.error) {
+      var u = await c.auth.signUp({ email: email, password: password });
+      if (u.error) { toast(u.error.message || "Login nahi hua"); return; }
+      toast("Account ban gaya — email verify karein, phir login karein");
+      return;
+    }
+    toast("Login ho gaya");
+    renderProBox();
+  }
+
+  async function startPro() {
+    var token = await getToken();
+    if (!token) { toast("Pehle login karein"); return; }
+    var email = await getUserEmail();
+    var res = await fetch(SB_URL + "/functions/v1/bright-task", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + token, apikey: SB_KEY },
+      body: JSON.stringify({ plan: "onelink", email: email })
+    });
+    var data = await res.json();
+    if (!data || !data.order_id) { toast((data && data.message) || "Order nahi bana"); return; }
+
+    var rzp = new Razorpay({
+      key: data.key_id,
+      order_id: data.order_id,
+      amount: data.amount,
+      currency: "INR",
+      name: "OneLink",
+      description: "OneLink Pro — ₹149",
+      prefill: { email: email },
+      theme: { color: "#0f766e" },
+      handler: async function (resp) {
+        toast("Payment mil gaya — unlock kar rahe hain…");
+        var ok = await claimPro(resp.razorpay_payment_id, token);
+        if (ok) {
+          localStorage.setItem("onelinkPro", JSON.stringify({ until: Date.now() + 30 * 864e5, email: email, pid: resp.razorpay_payment_id }));
+          toast("Pro active — watermark hat gaya");
+          renderProBox();
+        } else {
+          toast("Payment hua par unlock nahi hua — support ko reference bhejein: " + resp.razorpay_payment_id);
+        }
+      },
+      modal: { ondismiss: function () { toast("Checkout band — kuch charge nahi hua"); } }
+    });
+    rzp.open();
+  }
+
+  async function claimPro(paymentId, token) {
+    for (var i = 0; i < 4; i++) {
+      try {
+        var r = await fetch(SB_URL + "/functions/v1/careershield-pay", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + token, apikey: SB_KEY },
+          body: JSON.stringify({ action: "claim", payment_id: paymentId, plan: "onelink" })
+        });
+        var d = await r.json();
+        if (r.ok && d && d.plan) return true;
+        if (r.status === 400 || r.status === 404) return false;
+      } catch (e) {}
+      await new Promise(function (x) { setTimeout(x, 1500); });
+    }
+    return false;
+  }
+
+  async function renderProBox() {
+    var box = document.getElementById("proBox");
+    if (!box) return;
+    if (isPro()) {
+      box.innerHTML = '<div class="pro" style="margin-top:12px"><b>Pro active ✅</b><p>Watermark hat gaya, custom link aur unlimited pages.</p></div>';
+      return;
+    }
+    var token = await getToken();
+    if (!token) {
+      box.innerHTML = '<div class="pro" style="margin-top:12px"><b>Pro ₹149</b><p>Login karke unlock karein.</p>' +
+        '<div class="field" style="margin-top:8px"><input id="proEmail" type="email" placeholder="Email" autocomplete="email"></div>' +
+        '<div class="field"><input id="proPass" type="password" placeholder="Password" autocomplete="current-password"></div>' +
+        '<button class="btn btn-secondary" id="proLogin" type="button" style="width:100%;padding:11px">Login / Signup</button></div>';
+      var btn = document.getElementById("proLogin");
+      if (btn) btn.addEventListener("click", function () {
+        var e = (document.getElementById("proEmail").value || "").trim();
+        var pw = document.getElementById("proPass").value || "";
+        if (!e || pw.length < 6) { toast("Email aur 6+ character ka password daalein"); return; }
+        signInOrUp(e, pw);
+      });
+      return;
+    }
+    var email = await getUserEmail();
+    box.innerHTML = '<div class="pro" style="margin-top:12px"><b>Pro ₹149</b><p>Login: ' + esc(email) + '</p>' +
+      '<button class="btn btn-primary" id="proBuy" type="button" style="width:100%;padding:11px;margin-top:8px">Pro ₹149 — unlock karein</button></div>';
+    var buy = document.getElementById("proBuy");
+    if (buy) buy.addEventListener("click", startPro);
+  }
+
   /* ---------- builder ---------- */
   .intro{margin-bottom:20px}
   .intro h1{font-size:24px;line-height:1.22;letter-spacing:-.025em;margin:0 0 6px;font-weight:700}
@@ -167,6 +295,8 @@
 <div class="wrap" id="app"></div>
 <div class="toast" id="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
 <script>
 (function () {
   "use strict";
@@ -397,7 +527,8 @@
         '</div>' +
         '<div class="sharebox" id="sharebox"></div>' +
         '<div class="pro"><b>Free:</b> poora page, WhatsApp button, PDF.' +
-          '<p>Watermark hatana ho aur apna naam wala link chahiye to ₹149 mein unlock — payment UPI se.</p></div>' +
+          '<p>Watermark hatana ho aur apna naam wala link chahiye to ₹149 mein unlock — Razorpay se payment.</p></div>' +
+        '<div id="proBox"></div>' +
       '</div>';
 
     Array.prototype.forEach.call(app.querySelectorAll("[data-k]"), function(el){
@@ -408,10 +539,13 @@
     });
 
     document.getElementById("sampleBtn").addEventListener("click", fillSample);
+    renderProBox();
+
     document.getElementById("buildBtn").addEventListener("click", function () {
       var btn = this;
       btn.disabled = true;
       btn.textContent = "Check kar rahe hain…";
+      if (isPro()) { btn.disabled = false; btn.textContent = "Mera page banayein"; build(); return; }
       api({ action: "take" }).then(function (res) {
         btn.disabled = false;
         btn.textContent = "Mera page banayein";
