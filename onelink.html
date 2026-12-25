@@ -86,6 +86,21 @@
   }
   .foot a{color:var(--accent);font-weight:700;text-decoration:none}
 
+  function socialHtml(data){
+    var items = [
+      ["ig", "Instagram", '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>'],
+      ["yt", "YouTube", '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor"/></svg>'],
+      ["fb", "Facebook", '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14 8.5h2.2V5.6H14c-2 0-3.4 1.3-3.4 3.4v1.6H8.5v3h2.1V21h3v-7.4h2.2l.4-3h-2.6V9.4c0-.6.2-.9.9-.9z" fill="currentColor"/></svg>']
+    ];
+    var out = "";
+    items.forEach(function(it){
+      var v = safeUrl(data[it[0]]);
+      if (!v) return;
+      out += '<a class="soc" href="' + esc(v) + '" target="_blank" rel="noopener noreferrer" aria-label="' + it[1] + '">' + it[2] + '</a>';
+    });
+    return out ? '<div class="socials">' + out + '</div>' : "";
+  }
+
   /* ---------- builder ---------- */
   .intro{margin-bottom:20px}
   .intro h1{font-size:24px;line-height:1.22;letter-spacing:-.025em;margin:0 0 6px;font-weight:700}
@@ -128,10 +143,22 @@
     .intro h1{font-size:21px}
   }
 
+  .socials{display:flex;gap:10px;justify-content:center;margin-top:18px}
+  .soc{
+    width:42px;height:42px;border-radius:12px;border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;color:var(--accent);
+    background:#fff;text-decoration:none
+  }
+  .soc:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .wm{
+    margin-top:20px;padding-top:12px;border-top:1px solid var(--line);
+    text-align:center;font-size:11px;color:#9aa4b0
+  }
+
   @media print{
     body{background:#fff}
     .wrap{padding:0;max-width:100%}
-    .topbar,.actions,.foot,.ghost{display:none!important}
+    .topbar,.actions,.foot,.ghost,.wm,.socials{display:none!important}
     .card{border:none;box-shadow:none;padding:0}
   }
 </style>
@@ -144,10 +171,10 @@
 (function () {
   "use strict";
 
-  var FIELDS = ["name","role","city","about","phone","upi","link","s1t","s1p","s2t","s2p","s3t","s3p"];
+  var FIELDS = ["name","role","city","about","phone","upi","link","ig","yt","fb","s1t","s1p","s2t","s2p","s3t","s3p"];
 
   var state = {
-    name:"", role:"", city:"", about:"", phone:"", upi:"", link:"",
+    name:"", role:"", city:"", about:"", phone:"", upi:"", link:"", ig:"", yt:"", fb:"",
     s1t:"", s1p:"", s2t:"", s2p:"", s3t:"", s3p:""
   };
 
@@ -282,12 +309,14 @@
         (data.city ? '<p class="city">' + esc(data.city) + '</p>' : "") +
         (data.about ? '<p class="about">' + esc(data.about) + '</p>' : "") +
         (svcHtml ? '<div class="sec-label">Kaam aur rate</div>' + svcHtml : "") +
+        socialHtml(data) +
         '<div class="actions">' +
           (wa ? '<a class="btn btn-primary" href="https://wa.me/' + esc(wa) + '?text=' + msg + '" target="_blank" rel="noopener">WhatsApp par baat karein</a>' : "") +
           linkHtml +
           '<button class="btn btn-secondary" id="printBtn" type="button">PDF / Print</button>' +
         '</div>' +
         upiHtml +
+        '<div class="wm">Made with OneLink — free page</div>' +
         '<div class="foot"><span>OneLink par bana hua page</span>' +
           '<a href="#" id="makeOwn">Apna banayein</a></div>' +
       '</div>';
@@ -338,8 +367,16 @@
         '<div class="field"><label for="f_upi">UPI ID (optional)</label>' +
           '<input id="f_upi" data-k="upi" placeholder="naam@upi" value="' + esc(state.upi) + '">' +
           '<p class="hint">Isse customer seedha payment kar sakta hai. Yaad rakhein: yeh link kholne wala sab kuch dekh sakta hai — sirf wahi likhein jo public ho sakta hai.</p></div>' +
-        '<div class="field"><label for="f_link">Portfolio / Instagram link (optional)</label>' +
-          '<input id="f_link" data-k="link" placeholder="https://instagram.com/..." value="' + esc(state.link) + '"></div>' +
+        '<div class="field"><label for="f_link">Portfolio link (optional)</label>' +
+          '<input id="f_link" data-k="link" placeholder="https://..." value="' + esc(state.link) + '"></div>' +
+        '<div class="row2">' +
+          '<div class="field"><label for="f_ig">Instagram</label>' +
+            '<input id="f_ig" data-k="ig" placeholder="instagram.com/..." value="' + esc(state.ig) + '"></div>' +
+          '<div class="field"><label for="f_yt">YouTube</label>' +
+            '<input id="f_yt" data-k="yt" placeholder="youtube.com/@..." value="' + esc(state.yt) + '"></div>' +
+        '</div>' +
+        '<div class="field"><label for="f_fb">Facebook</label>' +
+          '<input id="f_fb" data-k="fb" placeholder="facebook.com/..." value="' + esc(state.fb) + '"></div>' +
         '<div class="divider"></div>' +
         '<div class="sec-label" style="margin-top:0">Kaam aur rate (2-3 likhein)</div>' +
         '<div class="svc-inputs">' +
@@ -440,9 +477,13 @@
         '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">' +
           '<button class="btn btn-secondary" id="copyBtn" type="button" style="flex:1;padding:10px;font-size:13.5px">Link copy karein</button>' +
           '<button class="btn btn-outline" id="viewBtn" type="button" style="flex:1;padding:10px;font-size:13.5px">Page dekhein</button>' +
+          '<a class="btn btn-primary" id="waShare" target="_blank" rel="noopener" style="flex:1 1 100%;padding:10px;font-size:13.5px">WhatsApp par bhejein</a>' +
         '</div>' +
         '<p style="margin:10px 0 0;font-size:11.5px;color:#6b7280">Yeh link aapke browser mein hi banta hai — koi data kahin save nahi hota.</p>';
     }
+
+    var waShare = document.getElementById("waShare");
+    if (waShare) waShare.href = "https://wa.me/?text=" + encodeURIComponent("Mera page dekhein: " + url);
 
     var copyBtn = document.getElementById("copyBtn");
     if (copyBtn) copyBtn.addEventListener("click", function(){
