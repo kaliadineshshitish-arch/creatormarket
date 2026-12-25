@@ -446,7 +446,7 @@
           '<button class="btn btn-secondary" id="printBtn" type="button">PDF / Print</button>' +
         '</div>' +
         upiHtml +
-        '<div class="wm">Made with OneLink — free page</div>' +
+        (isPro() ? '' : '<div class="wm">Made with OneLink — free page</div>') +
         '<div class="foot"><span>OneLink par bana hua page</span>' +
           '<a href="#" id="makeOwn">Apna banayein</a></div>' +
       '</div>';
