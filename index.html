@@ -2146,12 +2146,18 @@ async function payViaRazorpay() {
     amount: data.amount,
     currency: data.currency || 'INR',
     name: 'CreatorMarket',
-    description: plan === 'pro' ? 'Pro Pass — 30 days' : 'Creator Pass — 30 days',
+    description: plan === 'cmquick' ? 'Single tool — 10 extra AI replies' : (plan === 'pro' ? 'Pro Pass — 30 days' : 'Creator Pass — 30 days'),
     prefill: { email: (currentUser && currentUser.email) || '', contact: (document.getElementById('payPhone') || {}).value || '' },
     theme: { color: '#7c3aed' },
     handler: async function (res) {
       toast('Payment received. Activating your pass…');
       const d = await claimPlan(res.razorpay_payment_id, plan);
+      if (d && d.plan === 'cmquick') {
+        closeModal('payModal');
+        toast('10 extra AI replies add ho gaye. Reference ' + res.razorpay_payment_id);
+        try { await window._payOnPaid('razorpay'); } catch (e) {}
+        return;
+      }
       if (d && (d.plan === 'creator' || d.plan === 'pro' || d.plan === 'cmpro')) {
         const realPlan = d.plan === 'creator' ? 'creator' : 'pro';
         localStorage.setItem('cmPlan', JSON.stringify({
@@ -2563,6 +2569,17 @@ function applyPlanUI() {
   updateUsageUI();
 }
 
+function buyQuick(){
+  if (!currentUser) { toast('Pehle login karein, phir ₹49 ka top-up lein'); return; }
+  openPayModal({
+    title: 'Single tool — 10 extra AI replies',
+    subtitle: '₹49 one-time. Ek tool ke liye, is mahine.',
+    amount: 49,
+    payload: { plan: 'cmquick' },
+    onPaid: function(){ setTimeout(function(){ location.reload(); }, 800); }
+  });
+}
+
 function scrollToPricing(){
   const el = document.getElementById('plans');
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2584,6 +2601,7 @@ function paintUsageStrip(remaining){
   } else {
     strip.className = 'usageStrip warn';
     strip.innerHTML = '<span><b>Free limit reached</b> \u2014 all 10 AI uses are used this month</span>'
+      + '<button onclick="buyQuick()">\u20b949 \u2014 10 extra replies</button>'
       + '<button onclick="scrollToPricing()">Upgrade now \u2192</button>';
   }
 }
