@@ -654,6 +654,7 @@
 
     var sb = document.getElementById("sharebox");
     sb.style.display = "block";
+    try { sb.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
 
     if (isLocal) {
       sb.innerHTML =
