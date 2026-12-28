@@ -607,16 +607,17 @@
       api({ action: "take" }).then(function (res) {
         btn.disabled = false;
         btn.textContent = "Mera page banayein";
-        if (res && res.allowed) {
+        if (res && res.allowed === false) {
+          toast("Free limit (3) khatam ho gayi — Pro ₹149 mein unlock karein");
+        } else {
           track("page_built");
           build();
-        } else {
-          toast("Free limit (3) khatam ho gayi — Pro ₹149 mein unlock karein");
         }
       }).catch(function () {
+        // The limit check could not run — never leave the user stuck.
         btn.disabled = false;
         btn.textContent = "Mera page banayein";
-        toast("Internet check karein — dobara try karein");
+        build();
       });
     });
   }
