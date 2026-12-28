@@ -374,7 +374,11 @@
   function api(body) {
     return fetch(API, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SB_KEY,
+        "Authorization": "Bearer " + SB_KEY
+      },
       body: JSON.stringify(body)
     }).then(function (r) { return r.json(); });
   }
