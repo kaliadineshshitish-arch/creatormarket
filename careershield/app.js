@@ -921,9 +921,32 @@ function runReality(){
     <ul class="flags">
       ${checks.map(c => `<li class="${c.ok?'ok':'bad'}"><strong>${esc(c.label)}</strong> — ${esc(c.detail)}</li>`).join('')}
     </ul>
-    <p class="note">This shows what a parser can read, not an employer's score. Different systems behave differently.</p>`;
+    <p class="note">This shows what a parser can read, not an employer's score. Different systems behave differently.</p>
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+      <div style="font-weight:800;margin-bottom:4px">Next: fix the weakest line</div>
+      <p class="note" style="margin:0 0 8px">We picked one weak line from your resume. One tap carries it to the repair tool.</p>
+      <button class="btn" id="toRepair" type="button">Fix this line &rarr;</button>
+    </div>`;
   out.classList.add('show');
   showPdfBar('reality');
+
+  const tr = document.getElementById('toRepair');
+  if (tr) tr.addEventListener('click', function(){
+    const weak = pickWeakLine(raw);
+    const ri = document.getElementById('repairIn');
+    if (ri){ ri.value = weak; ri.dispatchEvent(new Event('input')); }
+    const sec = document.getElementById('repair');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    track('reality_to_repair');
+  });
+}
+
+function pickWeakLine(raw){
+  const lines = raw.split(/[\n\r]+/).map(l => l.replace(/\s+/g, ' ').trim()).filter(l => l.length > 25);
+  const weak = lines.find(l => /responsible for|worked on|handled|managed|helped|involved in|duties/i.test(l));
+  if (weak) return weak.slice(0, 300);
+  const longest = lines.sort((a, b) => b.length - a.length)[0];
+  return (longest || lines[0] || '').slice(0, 300);
 }
 
 
