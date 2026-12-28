@@ -235,6 +235,35 @@
     }
   }
 
+  /* ---------- card language ---------- */
+  var cardLang = "hi";
+  try { cardLang = localStorage.getItem("onelinkLang") || "hi"; } catch (e) {}
+  function L(key) {
+    var t = {
+      hi: {
+        sec: "Kaam aur rate",
+        wa: "WhatsApp par baat karein",
+        work: "Kaam dekhein",
+        print: "PDF / Print",
+        wm: "Made with OneLink — free page",
+        foot: "OneLink par bana hua page",
+        own: "Apna banayein",
+        waMsg: "Namaste {n}, maine aapka page dekha. Kaam ke baare mein baat karni hai."
+      },
+      en: {
+        sec: "Services and rates",
+        wa: "Chat on WhatsApp",
+        work: "View work",
+        print: "PDF / Print",
+        wm: "Made with OneLink — free page",
+        foot: "Page made with OneLink",
+        own: "Make your own",
+        waMsg: "Hi {n}, I saw your page. I would like to ask about your work."
+      }
+    };
+    return (t[cardLang] && t[cardLang][key]) || t.hi[key] || "";
+  }
+
   /* ---------- builder ---------- */
   .intro{margin-bottom:20px}
   .intro h1{font-size:24px;line-height:1.22;letter-spacing:-.025em;margin:0 0 6px;font-weight:700}
@@ -419,7 +448,7 @@
     if (data.s3t) svcs.push({ t:data.s3t, p:data.s3p });
 
     var wa = waNumber(data.phone);
-    var msg = encodeURIComponent("Namaste " + (data.name || "") + ", maine aapka page dekha. Kaam ke baare mein baat karni hai.");
+    var msg = encodeURIComponent(L("waMsg").replace("{n}", data.name || ""));
 
     var svcHtml = svcs.map(function(s){
       return '<div class="svc"><b>' + esc(s.t) + '</b><span class="price">' + esc(prettyPrice(s.p)) + '</span></div>';
@@ -432,30 +461,40 @@
 
     var safeLink = safeUrl(data.link);
     var linkHtml = safeLink
-      ? '<a class="btn btn-outline" href="' + esc(safeLink) + '" target="_blank" rel="noopener noreferrer">Kaam dekhein</a>'
+      ? '<a class="btn btn-outline" href="' + esc(safeLink) + '" target="_blank" rel="noopener noreferrer">' + L("work") + '</a>'
       : "";
 
     app.innerHTML =
       '<div class="topbar"><div class="brand">One<span>Link</span></div>' +
-        '<button class="ghost" id="editBtn" type="button">Edit</button></div>' +
+        '<span style="display:flex;gap:8px">' +
+          '<button class="ghost" id="langBtn" type="button">' + (cardLang === "en" ? "हिंदी" : "English") + '</button>' +
+          '<button class="ghost" id="editBtn" type="button">Edit</button>' +
+        '</span></div>' +
       '<div class="card">' +
         '<div class="avatar">' + esc(initials(data.name)) + '</div>' +
         '<h2 class="name">' + esc(data.name || "Aapka naam") + '</h2>' +
         (data.role ? '<p class="role">' + esc(data.role) + '</p>' : "") +
         (data.city ? '<p class="city">' + esc(data.city) + '</p>' : "") +
         (data.about ? '<p class="about">' + esc(data.about) + '</p>' : "") +
-        (svcHtml ? '<div class="sec-label">Kaam aur rate</div>' + svcHtml : "") +
+        (svcHtml ? '<div class="sec-label">' + L("sec") + '</div>' + svcHtml : "") +
         socialHtml(data) +
         '<div class="actions">' +
-          (wa ? '<a class="btn btn-primary" href="https://wa.me/' + esc(wa) + '?text=' + msg + '" target="_blank" rel="noopener">WhatsApp par baat karein</a>' : "") +
+          (wa ? '<a class="btn btn-primary" href="https://wa.me/' + esc(wa) + '?text=' + msg + '" target="_blank" rel="noopener">' + L("wa") + '</a>' : "") +
           linkHtml +
-          '<button class="btn btn-secondary" id="printBtn" type="button">PDF / Print</button>' +
+          '<button class="btn btn-secondary" id="printBtn" type="button">' + L("print") + '</button>' +
         '</div>' +
         upiHtml +
-        (isPro() ? '' : '<div class="wm">Made with OneLink — free page</div>') +
-        '<div class="foot"><span>OneLink par bana hua page</span>' +
-          '<a href="#" id="makeOwn">Apna banayein</a></div>' +
+        (isPro() ? '' : '<div class="wm">' + L("wm") + '</div>') +
+        '<div class="foot"><span>' + L("foot") + '</span>' +
+          '<a href="#" id="makeOwn">' + L("own") + '</a></div>' +
       '</div>';
+
+    var langBtn = document.getElementById("langBtn");
+    if (langBtn) langBtn.addEventListener("click", function(){
+      cardLang = cardLang === "en" ? "hi" : "en";
+      try { localStorage.setItem("onelinkLang", cardLang); } catch (e) {}
+      renderCard(data);
+    });
 
     var editBtn = document.getElementById("editBtn");
     if (editBtn) editBtn.addEventListener("click", function(){ window.location.hash = ""; renderBuilder(); });
