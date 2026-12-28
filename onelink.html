@@ -520,7 +520,10 @@
   function renderBuilder() {
     app.innerHTML =
       '<div class="topbar"><div class="brand">One<span>Link</span></div>' +
-        '<button class="ghost" id="sampleBtn" type="button">Sample dekhein</button></div>' +
+        '<span style="display:flex;gap:8px">' +
+          (state.name.trim() ? '<button class="ghost" id="clearBtn" type="button">Khali karein</button>' : '') +
+          '<button class="ghost" id="sampleBtn" type="button">Sample dekhein</button>' +
+        '</span></div>' +
       '<div class="intro">' +
         '<h1>Ek page. Apna rate card aur contact card.</h1>' +
         '<p>Neeche detail bharein, apna link copy karein, aur client ko bhejein. Koi login nahi, koi fees nahi.</p>' +
@@ -584,6 +587,12 @@
     });
 
     document.getElementById("sampleBtn").addEventListener("click", fillSample);
+    var clearBtn = document.getElementById("clearBtn");
+    if (clearBtn) clearBtn.addEventListener("click", function () {
+      state = { name:"", role:"", city:"", about:"", phone:"", upi:"", link:"", ig:"", yt:"", fb:"", s1t:"", s1p:"", s2t:"", s2p:"", s3t:"", s3p:"" };
+      window.location.hash = "";
+      renderBuilder();
+    });
     renderProBox();
 
     document.getElementById("buildBtn").addEventListener("click", function () {
