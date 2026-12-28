@@ -59,9 +59,30 @@ function checkScam(){
     <ul class="flags">
       ${SCAM_Q.map(q => `<li class="${picks[q.id]==='yes'?'bad':'ok'}">${q.q}</li>`).join('')}
     </ul>
-    <p class="note" style="margin-top:14px">This is a warning-sign assessment, not proof of fraud. Report suspected job scams at cybercrime.gov.in or call 1930.</p>`;
+    <p class="note" style="margin-top:14px">This is a warning-sign assessment, not proof of fraud. Report suspected job scams at cybercrime.gov.in or call 1930.</p>
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+      <div style="font-weight:800;margin-bottom:4px">Send this to a friend or a parent</div>
+      <p class="note" style="margin:0 0 8px">A short plain summary they can read in ten seconds — no jargon.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="scamCopy" type="button">Copy summary</button>
+        <a class="btn" id="scamWa" target="_blank" rel="noopener">Share on WhatsApp</a>
+      </div>
+    </div>`;
   out.classList.add('show');
   showPdfBar('scam');
+
+  const bad = SCAM_Q.filter(q => picks[q.id] === 'yes').map(q => '- ' + q.q);
+  const summary = 'Job scam check (CareerShield): ' + label + ' — ' + pct + '% warning signs.\n' +
+    (bad.length ? bad.join('\n') + '\n' : '') +
+    verdict + '\nCheck any offer at creatormarket.co.in/careershield';
+  const cp = document.getElementById('scamCopy');
+  if (cp) cp.addEventListener('click', function(){
+    track('scam_copy');
+    if (navigator.clipboard) navigator.clipboard.writeText(summary).then(function(){ cp.textContent = 'Copied'; });
+    else { cp.textContent = 'Copy failed'; }
+  });
+  const wa = document.getElementById('scamWa');
+  if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(summary);
 }
 
 /* ---------- ATS / MATCH ENGINE ---------- */
@@ -1007,7 +1028,7 @@ function buildPrintSheet(sectionId){
     + '<h1 class="ps-title">' + esc(title) + '</h1>'
     + '<div class="ps-body">' + bodyHtml + '</div>'
     + (note ? '<div class="ps-note">' + esc(note.textContent.trim()) + '</div>' : '')
-    + '<div class="ps-foot">careershield.vercel.app'
+    + '<div class="ps-foot">creatormarket.co.in/careershield'
       + (licenceValid() ? '' : ' · Free version')
       + '</div>';
   return title;
