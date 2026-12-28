@@ -137,6 +137,11 @@ function renderAnalysis(outId, res){
       <div><div style="font-weight:800">${label}</div><div class="lbl">${res.found.length} of ${res.jdKeys.length} key terms from the job description appear in your resume.</div></div>
     </div>
     ${res.missing.length ? `<div style="margin-top:14px"><strong style="font-size:.85rem">Missing keywords</strong><div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">${res.missing.slice(0,25).map(k=>`<span style="background:#2a1114;border:1px solid #4d1d22;color:#fca5a5;padding:3px 9px;border-radius:7px;font-size:.76rem">${esc(k)}</span>`).join('')}</div></div>` : ''}
+    ${res.missing.length ? `<div style="margin-top:14px"><strong style="font-size:.85rem">Skill gap — how to close it honestly</strong>
+      <div style="margin-top:8px;font-size:.86rem;color:var(--muted);line-height:1.7">
+        <div><b style="color:#e6edf7">You have done it?</b> Add the skill with one real example — what you built, the tool, the result. A line you can defend in an interview.</div>
+        <div><b style="color:#e6edf7">You have not done it?</b> Do not add it. Learn it, or leave it out — the gap list above is also your study list for this role.</div>
+      </div></div>` : ''}
     ${res.found.length ? `<div style="margin-top:14px"><strong style="font-size:.85rem">Already present</strong><div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">${res.found.slice(0,25).map(k=>`<span style="background:#0f2419;border:1px solid #1c3b2c;color:#86efac;padding:3px 9px;border-radius:7px;font-size:.76rem">${esc(k)}</span>`).join('')}</div></div>` : ''}
     ${res.issues.length ? `<div style="margin-top:16px"><strong style="font-size:.85rem">Parsing and readability issues</strong><ul class="flags" style="margin-top:8px">${res.issues.map(i=>`<li class="bad">${esc(i)}</li>`).join('')}</ul></div>` : '<p class="note" style="margin-top:14px">No structural problems detected.</p>'}
     <p class="note" style="margin-top:14px">Keyword comparison only. This is not an employer's ATS score — no tool can produce that number.</p>`;
